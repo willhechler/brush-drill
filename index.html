@@ -1511,6 +1511,7 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
         <div class="nav">
           <button class="btn quiet" id="pgHear"><svg class="ico"><use href="#i-sound"/></svg>Read aloud</button>
           <button class="btn quiet" id="pgShowTr">Show translation</button>
+          <button class="btn" id="pgGen">Write a new one</button>
           <button class="btn primary" id="pgNew">New passage</button>
         </div>
       </div>
@@ -4117,6 +4118,20 @@ document.addEventListener("keydown",e=>{
 
 // Short reading passages built from the textbook vocabulary. [word] marks a word to match; "\n" starts a new line.
 const PASSAGES=[
+ {l:12,t:"玛丽：大卫，你周末有什么[安排]？\n大卫：我想[好好儿][睡懒觉]，然后在家[看][电视]、[上网]。\n玛丽：在家[看][电视]太[没意思]了！我们[出去][逛]商店吧。\n大卫：你[又]要买衣服[啦]？\n玛丽：不是。我想[跟]朋友去[爬][山]，晚上去[听][音乐会]。\n大卫：[看起来]你的周末很忙！",
+  en:"Mary: David, what are your plans for the weekend? David: I want to really sleep in, then watch TV and go online at home. Mary: Watching TV at home is too boring! Let's go out and browse the shops. David: You want to buy clothes again? Mary: No. I want to go climb a mountain with friends, and go to a concert in the evening. David: Looks like your weekend is busy!"},
+ {l:14,t:"我有一[件][白][毛衣]，[挺][好看]的，可是[白]的[容易][脏]。我还想买一[件][蓝]的，[颜色][深]一点儿。我朋友喜欢[浅][颜色]，她的[毛衣]是[黄]的，很[漂亮]。\n[昨天]我的自行车[丢]了，那是一[辆][旧]自行车，[黑]的。今天我买了一[辆][新]的，很[便宜]，[它]是[绿]的！",
+  en:"I have a white sweater; it's quite nice, but white gets dirty easily. I also want to buy a blue one, a bit darker. My friend likes light colors; her sweater is yellow and very pretty. Yesterday my bike was stolen; it was an old black bike. Today I bought a new one, very cheap, and it's green!"},
+ {l:15,t:"明天是我的[生日]，十二[月]二十三[号]。我想在[自己家][过生日]。\n朋友问我：“你[怎么][过]？”我说：“我[自己]做饭，还买一个蛋糕。”\n我[觉得]蛋糕很[甜]，也很[好吃]。",
+  en:"Tomorrow is my birthday, December 23rd. I want to celebrate it at my own place. A friend asked me, \"How will you celebrate?\" I said, \"I'll cook myself, and buy a cake too.\" I think the cake is very sweet, and delicious too."},
+ {l:17,t:"周末我去朋友家[做客]。我们[打车]去，[路上]很[挤]。\n[主人]说：“[请进]！[请坐]！喝[茶][还是][果汁]？”我说：“[随便]，[都行]。”\n我[送]了一个[礼物]。[主人]说：“[哎呀]，你太[客气]了！”我说：“这是我的一点儿[心意]，请[收下]。”\n他们的[房子]很[干净]。我们一起吃了[烤鸭]和[面条]，[特别][棒]！",
+  en:"On the weekend I visited a friend's home. We took a taxi; the road was crowded. The host said, \"Come in! Sit down! Tea or juice?\" I said, \"Anything is fine.\" I gave a present. The host said, \"Oh my, you're too kind!\" I said, \"It's a small token of my thanks, please accept it.\" Their house is very clean. We ate roast duck and noodles together; it was especially great!"},
+ {l:18,t:"[大家]好！[过节]的时候，中国人很喜欢一起[包饺子]，很[热闹]。\n[北方]人喜欢[面食]，[比如][饺子]和面条。[如果]你没有时间，[的话]也可以买[速冻饺子]。\n今天我们[准备]了[水果]，有[葡萄]和[西瓜]。[同学们]还[唱歌]，唱了《[茉莉花]》，很[好听]！\n[对……来说]，[过节]最[重要]的是跟朋友在一起。",
+  en:"Hi everyone! During holidays, Chinese people love making dumplings together; it's very lively. Northerners like wheat foods, for example dumplings and noodles. If you don't have time, you can also buy frozen dumplings. Today we prepared fruit: grapes and watermelon. The classmates sang too; they sang \"Jasmine Flower\", and it sounded lovely! For many people, the most important thing about a holiday is being with friends."},
+ {l:19,t:"刘老师：大卫，你[刚]来中国，[习惯]这儿的[生活]了吗？\n大卫：[已经][习惯]了。不过，我晚上[夜里]两点[才][睡]，早上八点[才][起床]。\n刘老师：这个[毛病]要[改]！[早睡早起]比较好。\n大卫：[不好意思]。老师，您[年纪][多][大]？\n刘老师：我[大概]四十[岁]。我[工作]很忙，可是每天十一点[睡]。",
+  en:"Teacher Liu: David, you just came to China. Are you used to life here? David: I'm already used to it. But I don't go to sleep until 2 at night, and I don't get up until 8. Teacher Liu: You need to change that bad habit! Early to bed and early to rise is better. David: Sorry. Teacher, how old are you? Teacher Liu: I'm about forty. My work is very busy, but I go to bed at eleven every day."},
+ {l:20,t:"大卫去[医院][看]玛丽。\n大卫：玛丽，你[身体]怎么样？\n玛丽：好一点儿了，谢谢你来[看]我。一个人在[医院]，[挺][无聊]的。\n大卫：[别客气]。我每天[背][生词]、[考试]，[累][死]了。你[太][幸福]了！\n玛丽：那我们换换？[对了]，我中午想吃[麦当劳]的[鸡肉][汉堡]！\n大卫：你不是[病人]吗？你得[问问][医生]，[医生][同意]的话，我给你买。还是吃[面条儿]和[炒][菜]吧！",
+  en:"David goes to the hospital to visit Mary. David: Mary, how are you feeling? Mary: A bit better, thanks for coming to see me. Being alone in the hospital is pretty boring. David: Don't mention it. Every day I memorize new words and take tests; I'm exhausted. You've got it so good! Mary: Then shall we swap? Oh, by the way, for lunch I want a McDonald's chicken burger! David: Aren't you the patient? You have to ask the doctor; if the doctor agrees, I'll buy you one. Better have noodles and stir-fried vegetables!"},
  // mixed passages: each one draws on words from several lessons, for the Lessons 1–11 review
  {mix:1,t:"你好！我[叫]玛丽，是[留学生]。我的[专业]是[中文]。我[家]有五[口]人：[爸爸]、[妈妈]、[哥哥]、[妹妹][和]我。我[最][喜欢][秋天]，[因为][秋天]不[冷]也不[热]，很[舒服]。",en:"Hello! My name is Mary and I'm an international student. My major is Chinese. There are five people in my family: dad, mom, older brother, younger sister and me. I like autumn best, because autumn is neither cold nor hot; it's very comfortable."},
  {mix:1,t:"[今天][星期五]，[天气]很好。[上午]我们有[课]，[下午][没有][课]。[晚上][八][点]，我[和][同屋]去[电影院][看电影]。[电影院]在[学校][东边]，[骑][自行车][十][分钟][就][到]。",en:"Today is Friday and the weather is very nice. We have class in the morning but none in the afternoon. At eight in the evening my roommate and I are going to the cinema to see a movie. The cinema is east of the school; it's just ten minutes by bike."},
@@ -4646,7 +4661,7 @@ const pgCount=(p,W)=>(p.t.match(/\[[^\]]+\]/g)||[]).filter(x=>W.has(x.slice(1,-1
 // passages that use at least 3 words from the chosen lists
 // When the chosen lists cover several lessons (like Lessons 1–11), use the mixed passages, so each passage pulls words from many lessons
 function pgLessonSpread(W){const seen=new Set();for(const t of SETS){const m=/^Lesson (\d+)$/.exec(t.name);if(m&&t.items.some(x=>W.has(x[0])))seen.add(+m[1])}return seen.size}
-function pgPool(){const W=pgWords(),all=PASSAGES.filter(p=>pgCount(p,W)>=3);
+function pgPool(){const W=pgWords(),all=PASSAGES.concat(pgGenList).filter(p=>pgCount(p,W)>=3);
   if(pgLessonSpread(W)>=3){const mixed=all.filter(p=>p.mix);if(mixed.length>=3)return mixed}
   return all.filter(p=>!p.mix||pgLessonSpread(W)>=2)}
 function pgSummary(){
@@ -4664,9 +4679,12 @@ function startPg(){
   if(quizOn)exitQuiz();closeExtras();
   pgOn=true;runId++;try{speechSynthesis.cancel()}catch(e){}
   $("practice").hidden=true;$("quiz").hidden=true;$("pg").hidden=false;
+  // follow the lesson picked at the top: picking Lesson 19 there gives Lesson 19 passages
+  {const cur=SETS[setIdx].name;if(store.get("bd-pgmain","")!==cur){store.set("bd-pgmain",cur);pgSets=new Set([cur]);try{store.set("bd-pgsets",[...pgSets])}catch(e){}}}
   if(![...pgSets].some(n=>SETS.some(t=>t.name===n)))pgSets=new Set([SETS[setIdx].name]);
   pgQueue=[];pgSeen=0;
   document.querySelectorAll("#pgKind button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===pgKind));
+  $("pgGen").hidden=!tkSample;
   renderPgLists();pgNext();window.scrollTo({top:0});
 }
 function pgNext(){
@@ -4675,7 +4693,7 @@ function pgNext(){
   const pool=pgPool();
   if(!pool.length){
     pgCur=null;$("pgFocus").hidden=true;$("pgText").innerHTML=`<div class="pgempty">${names.length?"No passage uses enough words from these lists yet. Add another list, like Lesson 3, 4, 5, 6 or 7.":"Pick at least one word list above."}</div>`;
-    $("pgBank").innerHTML="";$("pgMeta").textContent="";$("pgScore").textContent="";$("pgDone").textContent="";$("pgDone").className="verdict";$("pgTrans").hidden=true;return;
+    $("pgBank").innerHTML="";$("pgMeta").textContent="";$("pgScore").textContent="";$("pgDone").textContent="";$("pgDone").className="verdict";$("pgTrans").hidden=true;if(names.length&&tkSample&&!pgGenBusy)pgGenerate(true);return;
   }
   let p;
   if(pgOrder==="weak"){
@@ -4685,13 +4703,14 @@ function pgNext(){
     const ranked=cand.map(q=>[sc(q),q]).sort((a,b)=>b[0]-a[0]);
     p=ranked[Math.random()<.7||ranked.length<2?0:1][1];
   } else {if(!pgQueue.length)pgQueue=shuffled(pool);p=pgQueue.shift()}
+  if(!pool.includes(p))pool.push(p);
   pgRecent.push(p);pgRecent=pgRecent.slice(-Math.min(3,Math.max(0,pool.length-1)));pgSeen++;
   const W=pgWords(),toks=[];
   p.t.split("\n").forEach((line,li)=>{line.split(/(\[[^\]]+\])/).forEach(part=>{if(!part)return;
     if(part[0]==="["){const w=part.slice(1,-1);toks.push(W.has(w)?{w,line:li}:{txt:w,line:li})}else toks.push({txt:part,line:li})})});
   pgCur={p,toks,targets:toks.map((t,i)=>t.w?i:-1).filter(i=>i>=0),done:new Set()};
   pgSelW=-1;pgSelC=null;pgMiss=0;pgCur.missed=new Set();
-  $("pgMeta").textContent=pgOrder==="weak"?`Passage ${pgSeen}, weak words first`:`Passage ${pgSeen} of ${pool.length}`;
+  $("pgMeta").textContent=(pgOrder==="weak"?`Passage ${pgSeen}, weak words first`:`Passage ${pgSeen} of ${pool.length}`)+(p.gen?" · written for you":"");
   pgRenderFocus();
   $("pgDone").textContent="";$("pgDone").className="verdict";
   $("pgTrans").hidden=true;$("pgTrans").textContent=p.en;$("pgShowTr").textContent="Show translation";
@@ -4806,7 +4825,45 @@ function pgFinish(){
   $("pgTrans").hidden=false;$("pgShowTr").textContent="Hide translation";
 }
 function exitPg(){pgOn=false;try{speechSynthesis.cancel()}catch(e){}$("pg").hidden=true;$("practice").hidden=false;load();window.scrollTo({top:0})}
-$("startPg").onclick=startPg;$("pgExit").onclick=exitPg;$("pgNew").onclick=pgNext;
+$("startPg").onclick=startPg;$("pgExit").onclick=exitPg;// passages written on the spot by Claude: words from Lessons 1 to N, focused on the lesson(s) you picked. Kept on this device so they work offline too.
+let pgGenList=store.get("bd-genpg",[]),pgGenBusy=false;
+function pgFocusLessons(){return pgChosen().map(t=>{const m=/^Lesson (\d+)/.exec(t.name);return m?+m[1]:null}).filter(n=>n)}
+async function pgGenerate(auto){
+  if(pgGenBusy)return;const ch=pgChosen();if(!ch.length)return;
+  if(!tkSample){toast(auto?"No passage for these lists yet. Open Brush Drill in Claude to have one written.":"Writing new passages needs the Claude version of Brush Drill (not the offline copy).");return}
+  pgGenBusy=true;const btn=$("pgGen");btn.disabled=true;btn.textContent="Writing…";
+  if(auto||!pgCur){$("pgText").innerHTML=`<div class="pgempty">Writing a new passage with ${exEsc(ch.map(t=>t.name).join(", "))} words…</div>`;$("pgBank").innerHTML=""}
+  try{
+    const focus=ch.flatMap(t=>t.items),fw=new Set(focus.map(x=>x[0]));
+    const top=Math.max(0,...pgFocusLessons()),earlier=new Set();
+    SETS.forEach(t=>{const m=/^Lesson (\d+)$/.exec(t.name);if(m&&+m[1]<=top)t.items.forEach(x=>{if(!fw.has(x[0]))earlier.add(x[0])})});
+    if(!top)SETS.filter(t=>/^Lesson \d+$/.test(t.name)).forEach(t=>t.items.forEach(x=>{if(!fw.has(x[0]))earlier.add(x[0])}));
+    const prompt=`Write a short reading passage for a beginner learner of Chinese (Boya Chinese Elementary I).
+FOCUS words (the lesson being studied; use at least ${Math.min(10,focus.length)} different ones, and as many as fit naturally):
+${focus.map(x=>`${x[0]} (${x[1]}: ${x[2]})`).join("\n")}
+Earlier words the learner already knows (use freely to build sentences):
+${[...earlier].join(" ")}
+Rules:
+- 5 to 8 short sentences, simple beginner grammar. Either a little story or a dialogue between two people (dialogue lines start like "玛丽：" and are separated by \\n).
+- Use almost only the focus and earlier words, plus very common function words (的, 了, 吗, 呢, 吧, 很, 也, 都, 不, 是, 有, 在, 我, 你, 他, 她).
+- Put square brackets around EVERY use of a focus word, exactly as written in the list, e.g. [习惯]. Don't bracket anything else.
+- Names to use: 玛丽, 大卫, 张红, 王老师, 刘老师, 李军. Never use the name 马拉特.
+- Natural, correct Mandarin. Make it a bit different each time (new situation).
+Return JSON only: {"t": "the passage with brackets", "en": "a natural English translation of the whole passage"}`;
+    let r=null;try{r=await tkSample.json(prompt)}catch(e){try{r=await tkSample.json(prompt,{modelTier:"quick"})}catch(e2){}}
+    if(!r||typeof r.t!=="string"||typeof r.en!=="string")throw new Error("bad");
+    // keep brackets only on real list words, and make sure enough focus words are in it
+    const t=r.t.replace(/\\n/g,"\n").replace(/\[([^\]]+)\]/g,(m,w)=>fw.has(w)||earlier.has(w)?m:w);
+    const n=new Set((t.match(/\[[^\]]+\]/g)||[]).map(x=>x.slice(1,-1)).filter(w=>fw.has(w))).size;
+    if(n<3)throw new Error("few");
+    const p={l:top||0,gen:1,t,en:r.en.trim(),lists:ch.map(x=>x.name)};
+    pgGenList.push(p);pgGenList=pgGenList.slice(-60);store.set("bd-genpg",pgGenList);
+    pgQueue=[p];pgNext();toast("New passage written");
+  }catch(e){toast("Couldn't write a passage just now. Try again.");if(!pgCur)pgNext()}
+  finally{pgGenBusy=false;btn.disabled=false;btn.textContent="Write a new one"}
+}
+$("pgNew").onclick=pgNext;
+$("pgGen").onclick=()=>pgGenerate(false);
 $("pgHear").onclick=()=>pgCur&&speak(pgCur.p.t.replace(/[\[\]]/g,"").replace(/^[^：\n]+：/gm,"").replace(/\n/g,"。"));
 $("pgShowTr").onclick=()=>{if(!pgCur)return;const h=!$("pgTrans").hidden;$("pgTrans").hidden=h;$("pgShowTr").textContent=h?"Show translation":"Hide translation"};
 document.querySelectorAll("#pgOrder button").forEach(b=>b.onclick=()=>{pgOrder=b.dataset.o;store.set("bd-pgorder",pgOrder);pgQueue=[];pgSeen=0;pgRecent=[];pgNext()});
@@ -6199,6 +6256,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="e202316541";
+window.BD_VERSION="f36d7a7029";
 </script>
 </body></html>
