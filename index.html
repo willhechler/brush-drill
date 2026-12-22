@@ -3104,7 +3104,7 @@ function spWords(zh){
     // years and room numbers are read digit by digit: 二〇二六年 = èr líng èr liù nián, 三〇八 = sān líng bā
     {const ym=ch.slice(i).join("").match(/^(?:[〇零一二三四五六七八九]{4}(?=年)|[一二三四五六七八九]*〇[〇一二三四五六七八九]*)/);if(ym){const g=[...ym[0].replace(/〇/g,"零")];out.push({w:ym[0],en:g.map(c=>zhVal(c)).join(""),dpy:g.map(c=>SP_NUMPY[c]).join(" ")});i+=ym[0].length;continue}}
     // numbers first, so 十分钟 reads 十 + 分钟 (ten minutes), not 十分 (very) + 钟 (clock)
-    {const nm=ch.slice(i).join("").match(/^[一二两三四五六七八九十百零]+(?=分钟|米|个|点(?!儿)|号|月|年|天|岁|块|路|张)/);
+    {const nm=ch.slice(i).join("").match(/^[一二两三四五六七八九十百零]{2,}$|^[一二两三四五六七八九十百零]+(?=分钟|米|个|点(?!儿)|号|月|年|天|岁|块|路|张)/);
     if(nm&&ch[i-1]!=="第"){const v=zhVal(nm[0]);out.push({w:nm[0],en:v===null?"":spNumEn(v),dpy:spNumPy(nm[0],ch[i+nm[0].length])});i+=nm[0].length;continue}}
     let n=Math.min(4,ch.length-i),w=null;
     for(;n>0;n--){const c=ch.slice(i,i+n).join("");if(!/^[㐀-鿿]+$/.test(c))continue;if(SP_NAMES[c]||SP_GL[c]||L.has(c)||n===1){w=c;break}}
@@ -6572,6 +6572,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="0a8ed976a6";
+window.BD_VERSION="d8f8fbdce8";
 </script>
 </body></html>
