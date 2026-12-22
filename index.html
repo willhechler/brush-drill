@@ -5025,7 +5025,7 @@ function pgInfoHtml(w,py,en,book){
 const pgWordEl=i=>$("pgText").querySelectorAll(".w")[pgCur.targets.indexOf(i)];
 const pgLeft=()=>pgCur.targets.filter(i=>!pgCur.done.has(i));
 // the next unanswered word after this one, going back to the top at the end
-function pgNextWord(i){const L=pgLeft(),w=pgCur.toks[i].w;return L.find(x=>x>i&&pgCur.toks[x].w!==w)??L.find(x=>pgCur.toks[x].w!==w)??-1}
+function pgNextWord(i){const L=pgLeft();return L.find(x=>x>i)??L.find(x=>x!==i)??-1}
 function pgInfo(i){
   clearTimeout(pgCardT);if(pgSelW===i){pgCardClose();return}
   pgCardClose(true);pgSelW=i;pgRenderText();const w=pgCur.toks[i].w,it=findWord(w),c=pgCardEl();c.className="";
@@ -5033,42 +5033,42 @@ function pgInfo(i){
   pgCardWire(w);const g=c.querySelector(".pcGo");if(g)g.onclick=()=>{const n=pgNextWord(i);n>=0?pgAskWord(n):pgAskWord(pgLeft()[0])};
   pgCardShow(pgWordEl(i));speak(w);
 }
-function pgChoices(w){
-  if(pgCur.opts[w])return pgCur.opts[w];
+function pgChoices(w,i){
+  if(pgCur.opts[i])return pgCur.opts[i];
   const right=pgGloss(w),seen=new Set([right.toLowerCase()]),out=[right];
   const near=shuffled(pgWordsIn().filter(x=>x!==w)),more=shuffled([...pgWords()]),any=shuffled(SETS[0].items.map(x=>x[0]));
   for(const x of [...near,...more,...any]){if(out.length>3)break;const g=pgGloss(x);if(!g||seen.has(g.toLowerCase()))continue;seen.add(g.toLowerCase());out.push(g)}
-  return pgCur.opts[w]=shuffled(out);
+  return pgCur.opts[i]=shuffled(out);
 }
 function pgAskWord(i){
   pgCardClose(true);pgSelW=i;pgRenderText();
   const w=pgCur.toks[i].w,right=pgGloss(w),c=pgCardEl();c.className="";
   c.innerHTML=`<div class="pcTop"><span class="hz${[...w].length>3?" long":""}">${w}</span><span class="mid"><span class="q">${pgKind==="py"?"Which pinyin?":"What does it mean?"}</span></span>${pgKind==="py"?"":PC_SAY}${PC_X}</div>
-    <div class="pcOpts${pgKind==="py"?" py":""}">${pgChoices(w).map(g=>`<button>${exEsc(g)}</button>`).join("")}</div>
+    <div class="pcOpts${pgKind==="py"?" py":""}">${pgChoices(w,i).map(g=>`<button>${exEsc(g)}</button>`).join("")}</div>
     <div class="pcFoot"><button class="btn quiet pcShow">I don't know</button><button class="btn quiet pcSkip">Skip</button></div>`;
   pgCardWire(w);
-  const miss=()=>{if(!pgCur.missed.has(w)){pgMiss++;pgCur.missed.add(w);pgWeakMiss[w]=Math.min(4,(pgWeakMiss[w]||0)+1);pgWeakSave()}pgScore()};
+  let missed=false;const miss=()=>{if(!missed){missed=true;pgMiss++;pgCur.missed.add(w);pgWeakMiss[w]=Math.min(4,(pgWeakMiss[w]||0)+1);pgWeakSave()}pgScore()};
   const B=[...c.querySelectorAll(".pcOpts button")];
   B.forEach((b,k)=>b.onclick=()=>{
-    if(pgCur.opts[w][k]===right){B.forEach(x=>x.disabled=true);b.classList.add("right");pgSolved(i,!pgCur.missed.has(w))}
+    if(pgCur.opts[i][k]===right){B.forEach(x=>x.disabled=true);b.classList.add("right");pgSolved(i,!missed)}
     else{b.disabled=true;b.classList.add("wrong");replay(b,"shake");miss()}});
   c.querySelector(".pcShow").onclick=()=>{miss();pgSolved(i,false)};
   const sk=c.querySelector(".pcSkip");const n=pgNextWord(i);if(n<0)sk.remove();else sk.onclick=()=>pgAskWord(n);
   pgCardShow(pgWordEl(i));
 }
-// every copy of the word is filled in at once, then the card moves on by itself
+// only the word that was tapped is filled in, and the card stays until he moves on
 function pgSolved(i,first){
   const w=pgCur.toks[i].w,it=findWord(w);
   if(first&&pgWeakMiss[w]){pgWeakMiss[w]=Math.max(0,pgWeakMiss[w]-.5);if(!pgWeakMiss[w])delete pgWeakMiss[w];pgWeakSave()}
-  pgCur.targets.forEach(x=>{if(pgCur.toks[x].w===w)pgCur.done.add(x)});
+  pgCur.done.add(i);
   // filling in labels makes lines taller: hold the word where it was on screen
   const y0=pgWordEl(i).getBoundingClientRect().top;pgRenderText();pgScore();$("pgText").style.transition="none";const dy=pgWordEl(i).getBoundingClientRect().top-y0;if(Math.abs(dy)>2)window.scrollBy(0,dy);
-  $("pgText").querySelectorAll(".w.done").forEach(x=>{if(x.dataset.w===w)x.style.animation=""});
+  pgWordEl(i).style.animation="";
   const left=pgLeft().length,c=pgCardEl(),go=()=>{if(!pgOn||!pgCur)return;const n=pgNextWord(i);n>=0?pgAskWord(n):pgCardClose()};
   c.className="ok";
   c.innerHTML=pgInfoHtml(w,showPy(it[1]),it[2],"")+`<div class="pcFoot">${left?'<button class="btn primary pcGo">Next word</button>':'<button class="btn pcClose">Read it again</button><button class="btn primary pcNew">New passage</button>'}</div>`;
   pgCardWire(w);pgCardShow(pgWordEl(i));speak(w);
-  if(left){c.querySelector(".pcGo").onclick=go;if(first)pgCardT=setTimeout(go,1500)} // got it right first time: moves on by itself. Otherwise it waits, so there's time to read it
+  if(left){c.querySelector(".pcGo").onclick=go}
   else{pgFinish();c.querySelector(".pcClose").onclick=()=>pgCardClose();c.querySelector(".pcNew").onclick=()=>{pgCardClose(true);$("pgNew").click();window.scrollTo({top:0,behavior:"smooth"})}}
 }
 document.addEventListener("click",e=>{const c=$("pgCard");if(!pgOn||!c||c.hidden)return;
@@ -5117,7 +5117,7 @@ function pgRenderFocus(){
   f.innerHTML=ws.length?`<span>Focus words in this passage</span>${ws.slice(0,8).map(([w])=>`<span class="zh">${w}</span>`).join("")}`:`<span class="none">No weak words left in these lists. Nice work.</span>`;
 }
 const pgWordsIn=()=>[...new Set(pgCur.targets.map(i=>pgCur.toks[i].w))];
-function pgScore(){const all=pgWordsIn(),d=all.filter(w=>pgCur.targets.every(i=>pgCur.toks[i].w!==w||pgCur.done.has(i))).length;$("pgScore").innerHTML=`<b>${d}</b> of ${all.length}${pgMiss?` · ${pgMiss} missed`:" words"}`}
+function pgScore(){const all=pgCur.targets,d=pgCur.done.size;$("pgScore").innerHTML=`<b>${d}</b> of ${all.length}${pgMiss?` · ${pgMiss} missed`:" words"}`}
 function pgFinish(){
   const v=$("pgDone");v.className="verdict "+(pgMiss<=1?"ok":"no");
   const mw=[...pgCur.missed];
@@ -6572,6 +6572,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="d8f8fbdce8";
+window.BD_VERSION="7e49b5b1a4";
 </script>
 </body></html>
