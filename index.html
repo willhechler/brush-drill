@@ -1111,6 +1111,9 @@ html,body,button,a,select,label,input,.tabbar,.seg{touch-action:manipulation}
 .ppok{background:var(--jade-soft)}.ppok .ppfix{color:var(--jade-d)}.ppno{background:var(--red-soft)}.ppno .ppfix{color:var(--red-d)}
 .ppblank.ppok,.ppblank.ppno{border-radius:8px;padding:0 4px}
 .wex{background:var(--well);border-radius:16px;padding:10px 14px;animation:yay .3s ease-out}.wexh{font-size:.8rem;font-weight:800;color:var(--muted);margin-bottom:2px}.wexrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.wex .say{border:2px solid var(--line);background:var(--card);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;color:var(--sky-d);flex:0 0 auto}
+.pgkeyrow{display:flex;justify-content:flex-end;margin-bottom:-6px}
+.pgkey{background:var(--well);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pgkl{padding:4px 0;border-bottom:1px dashed var(--line)}.pgkl>b{display:block;font-size:1.05rem;color:var(--muted)}.pgkl>b small{color:var(--sky-d);font-weight:700}.pgkl .spws{justify-content:flex-start}
 .omsay{font-size:1.45rem;line-height:1.7}.ompy{color:var(--sky-d);font-weight:700;font-size:.95rem;margin-top:2px}
 mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(--sun-d);border-radius:4px;padding:0 2px}
 .omchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -1503,7 +1506,9 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
           <span class="tqscore" id="pgScore"></span>
         </div>
         <div class="pgfocus" id="pgFocus" hidden></div><span class="meta" id="pgMeta" hidden></span>
+        <div class="pgkeyrow"><button class="peek" id="pgKeyBtn" aria-pressed="false">Show pinyin + English</button></div>
         <div class="pgtext zh" id="pgText"></div>
+        <div class="pgkey" id="pgKey" hidden></div>
         <p class="tqask" id="pgAsk">Tap an underlined word, then its meaning. Tap any other character to look it up.</p>
         <div class="pgbank" id="pgBank"></div>
         <div class="verdict" id="pgDone" aria-live="polite"></div>
@@ -2950,16 +2955,19 @@ function zhVal(z){const D={零:0,一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7
   for(const c of z){if(c in D)cur=D[c];else if(c==="十"){t+=(cur||1)*10;cur=0}else if(c==="百"){t+=(cur||1)*100;cur=0}else return null}return t+cur}
 function spNumEn(v){const W=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],T=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
   if(v<20)return W[v];if(v<100)return T[Math.floor(v/10)]+(v%10?"-"+W[v%10]:"");return String(v)}
+// how a number is read; a lone 一 changes tone before some measure words (一个 yí ge, 一张 yì zhāng)
+const SP_NUMPY={"一":"yī","二":"èr","两":"liǎng","三":"sān","四":"sì","五":"wǔ","六":"liù","七":"qī","八":"bā","九":"jiǔ","十":"shí","百":"bǎi","零":"líng"};
+function spNumPy(n,next){if(n==="一")return /[个块岁]/.test(next||"")?"yí":/[张年天米分]/.test(next||"")?"yì":"yī";return [...n].map(c=>SP_NUMPY[c]||"").join("").replace(/(.)èr/g,"$1'èr")}
 function spWords(zh){
   const L=lkIndex(),out=[],ch=[...zh];let i=0;
   while(i<ch.length){
     if(!/[㐀-鿿]/.test(ch[i])){out.push({p:ch[i]});i++;continue}
     // numbers first, so 十分钟 reads 十 + 分钟 (ten minutes), not 十分 (very) + 钟 (clock)
     {const nm=ch.slice(i).join("").match(/^[一二两三四五六七八九十百零]+(?=分钟|米|个|点|号|月|年|天|岁|块|路|张)/);
-    if(nm&&ch[i-1]!=="第"){const v=zhVal(nm[0]);out.push({w:nm[0],en:v===null?"":spNumEn(v),dpy:""});i+=nm[0].length;continue}}
+    if(nm&&ch[i-1]!=="第"){const v=zhVal(nm[0]);out.push({w:nm[0],en:v===null?"":spNumEn(v),dpy:spNumPy(nm[0],ch[i+nm[0].length])});i+=nm[0].length;continue}}
     let n=Math.min(4,ch.length-i),w=null;
     for(;n>0;n--){const c=ch.slice(i,i+n).join("");if(!/^[㐀-鿿]+$/.test(c))continue;if(SP_NAMES[c]||SP_GL[c]||L.has(c)||n===1){w=c;break}}
-    const hit=L.get(w);out.push({w,en:SP_NAMES[w]||SP_GL[w]||(hit?pgShort(hit.en):""),dpy:hit?hit.py:""});i+=n;
+    const hit=L.get(w);out.push({w,en:SP_NAMES[w]||SP_GL[w]||(hit?pgShort(hit.en):""),dpy:w==="得"?(/[很不真太好早晚]|怎|非/.test(ch[i+1]||"")&&i>0&&/[㐀-鿿]/.test(ch[i-1])&&!/[我你您他她们都还就也]/.test(ch[i-1])?"de":"děi"):hit?hit.py:""});i+=n;
   }
   return out;
 }
@@ -4709,7 +4717,7 @@ function pgNext(){
   p.t.split("\n").forEach((line,li)=>{line.split(/(\[[^\]]+\])/).forEach(part=>{if(!part)return;
     if(part[0]==="["){const w=part.slice(1,-1);toks.push(W.has(w)?{w,line:li}:{txt:w,line:li})}else toks.push({txt:part,line:li})})});
   pgCur={p,toks,targets:toks.map((t,i)=>t.w?i:-1).filter(i=>i>=0),done:new Set()};
-  pgSelW=-1;pgSelC=null;pgMiss=0;pgCur.missed=new Set();
+  pgSelW=-1;pgSelC=null;pgMiss=0;pgCur.missed=new Set();if(typeof pgKeySet==="function")pgKeySet(false);
   $("pgMeta").textContent=(pgOrder==="weak"?`Passage ${pgSeen}, weak words first`:`Passage ${pgSeen} of ${pool.length}`)+(p.gen?" · written for you":"");
   pgRenderFocus();
   $("pgDone").textContent="";$("pgDone").className="verdict";
@@ -4865,6 +4873,13 @@ Return JSON only: {"t": "the passage with brackets", "en": "a natural English tr
 $("pgNew").onclick=pgNext;
 $("pgGen").onclick=()=>pgGenerate(false);
 $("pgHear").onclick=()=>pgCur&&speak(pgCur.p.t.replace(/[\[\]]/g,"").replace(/^[^：\n]+：/gm,"").replace(/\n/g,"。"));
+// the whole passage with pinyin and English under every word, to check your reading; tap again to go back
+let pgKeyOn=false;
+function pgKeySet(on){pgKeyOn=on&&!!pgCur;$("pgKeyBtn").setAttribute("aria-pressed",pgKeyOn);$("pgKeyBtn").textContent=pgKeyOn?"Hide pinyin + English":"Show pinyin + English";
+  $("pgKey").hidden=!pgKeyOn;["pgText","pgAsk","pgBank"].forEach(x=>$(x).hidden=pgKeyOn);if(!pgKeyOn)return;
+  const lines=pgCur.p.t.replace(/[\[\]]/g,"").split("\n").flatMap(l=>{const m=l.match(/^([^：\n]{1,6}：)?(.*)$/);const parts=m[2].match(/[^。！？…]+[。！？…]*[”"』」]?/g)||[m[2]];return parts.map((x,i)=>[i?"":m[1]||"",x])}).filter(x=>x[1].trim());
+  $("pgKey").innerHTML=lines.map(([who,z])=>`<div class="pgkl">${who?`<b><span class="zh">${exEsc(who)}</span> <small>${exEsc(omPyOf(who.replace("：","")))}</small></b>`:""}${spGloss(z,"")}</div>`).join("")+`<div class="pgtrans"><b>English:</b> ${exEsc(pgCur.p.en)}</div>`}
+$("pgKeyBtn").onclick=()=>pgKeySet(!pgKeyOn);
 $("pgShowTr").onclick=()=>{if(!pgCur)return;const h=!$("pgTrans").hidden;$("pgTrans").hidden=h;$("pgShowTr").textContent=h?"Show translation":"Hide translation"};
 document.querySelectorAll("#pgOrder button").forEach(b=>b.onclick=()=>{pgOrder=b.dataset.o;store.set("bd-pgorder",pgOrder);pgQueue=[];pgSeen=0;pgRecent=[];pgNext()});
 document.querySelectorAll("#pgKind button").forEach(b=>b.onclick=()=>{pgKind=b.dataset.k;store.set("bd-pgkind",pgKind);
@@ -5768,7 +5783,7 @@ function lkShowAt(h){
   if(top+p.offsetHeight>vh-80&&r.top-p.offsetHeight-8>8)top=r.top-p.offsetHeight-8;
   p.style.left=left+"px";p.style.top=top+"px";
 }
-const LK_ZONES="#exBody,#slBody,#omBody,#exPaper,#mcEx,#rvEx";
+const LK_ZONES="#exBody,#slBody,#omBody,#exPaper,#mcEx,#rvEx,#pgKey";
 let lkDown=null,lkSwallow=false;
 // is looking this up allowed right now? (not the word whose pinyin you're being asked for)
 function lkAllowed(el){
@@ -6256,6 +6271,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="41c550382f";
+window.BD_VERSION="21a216684e";
 </script>
 </body></html>
