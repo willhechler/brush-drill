@@ -1280,6 +1280,42 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
 .rvprompt .rven,.rvprompt .rvzh{padding-inline:34px}
 #toast{width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;border-radius:18px}
 @media (max-width:900px){#toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}}
+
+/* ===================== Passage word card: everything about the tapped word, docked where your thumb is ===================== */
+#pgBank{display:none}
+#pgCard{position:fixed;z-index:6;left:12px;width:calc(100vw - 24px);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--card);border:1.5px solid var(--sky);border-radius:20px;box-shadow:0 10px 34px rgba(20,35,80,.28);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto;animation:rise .2s var(--spring)}
+#pgCard[hidden],:root:not(.scr-pg) #pgCard{display:none}
+#pgCard.ok{border-color:var(--jade)}
+.pcTop{display:flex;align-items:center;gap:10px;min-height:44px}
+.pcTop .hz{font-family:var(--f-hanzi);font-size:2.1rem;line-height:1.1;white-space:nowrap}
+.pcTop .mid{flex:1;min-width:0;line-height:1.3}
+.pcTop .mid .py{display:block;font-weight:800;color:var(--sky-d);font-size:1.1rem}
+.pcTop .mid .en{display:block;font-size:.98rem;color:var(--ink)}
+.pcTop .mid .q{color:var(--muted);font-weight:700}
+.pcTop button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--well);color:var(--sky-d);display:grid;place-items:center;font-size:1.3rem;line-height:1}
+.pcTop .pcX{color:var(--muted)}
+.pcOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcOpts button{min-height:50px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:14px;background:var(--card);padding:6px 10px;font-weight:700;font-size:1rem;line-height:1.25;color:var(--ink)}
+.pcOpts.py button{font-size:1.12rem}
+.pcOpts button.right{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.pcOpts button.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);opacity:.75}
+.pcFoot{display:flex;gap:8px}.pcFoot .btn{flex:1;min-height:44px;padding-block:8px}
+#pgCard .parts{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding-top:8px;font-size:.9rem;color:var(--muted)}
+#pgCard .parts .zh{font-size:1.1rem;color:var(--ink);margin-right:8px}
+#pgCard .src{font-size:12px;color:var(--faint)}
+/* the word you're on: solid blue, can't be missed */
+.pgtext .w.sel,.pgtext .c.look{background:var(--sky);color:#fff;box-shadow:0 0 0 4px var(--sky);border-radius:3px;border-bottom-color:var(--sky);position:relative;z-index:2}
+.pgtext .c.look{padding:2px 0}
+.pgtext .w.sel .gp,.pgtext .w.sel .ge{z-index:1}
+.pgtext .w{cursor:pointer;-webkit-tap-highlight-color:transparent}.pgtext .c{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pgtext .w::before{content:"";position:absolute;inset:-9px -3px}
+.pgtext .w.sel.key,.pgtext .kw .c.look{box-shadow:0 0 0 2px var(--sky)}
+@media (min-width:901px){#pgCard{bottom:20px}}
+.pgtext .w.sel,.pgtext .c.look{color:var(--card)}
+.pgtext .w.sel.done{box-shadow:0 0 0 1px var(--sky)}
+.pcTop .hz.long{font-size:1.55rem}
+#pgCard .parts{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}
+.pgtop{flex-wrap:nowrap}.pgtop .tqscore{min-width:0}.pgkeyrow{flex:none}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></symbol>
@@ -1600,8 +1636,8 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
         </div>
         <div class="pgfocus" id="pgFocus" hidden></div><span class="meta" id="pgMeta" hidden></span>
         <div class="pgtop"><span class="tqscore" id="pgScore"></span><div class="pgkeyrow"><button class="peek" id="pgKeyBtn" aria-pressed="false">Show pinyin + English</button></div></div>
+        <p class="tqask" id="pgAsk">Tap an underlined word to test yourself. Tap anything else to see what it means.</p>
         <div class="pgtext zh" id="pgText"></div>
-        <p class="tqask" id="pgAsk">Tap an underlined word, then its meaning. Tap any other character to look it up.</p>
         <div class="pgbank" id="pgBank"></div>
         <div class="verdict" id="pgDone" aria-live="polite"></div>
         <div class="pgtrans" id="pgTrans" hidden></div>
@@ -4808,7 +4844,7 @@ function wordWeakness(w){
 }
 const WEAK_AT=1.5; // a word counts as weak from this score up
 function pgWeakSave(){store.set("bd-pgweak",pgWeakMiss)}
-let pgOn=false,pgCur=null,pgQueue=[],pgKind=store.get("bd-pgkind","en"),pgSelW=-1,pgSelC=null,pgMiss=0,pgSeen=0;
+let pgOn=false,pgCur=null,pgQueue=[],pgKind=store.get("bd-pgkind","en"),pgSelW=-1,pgMiss=0,pgSeen=0;
 // Which word lists feed the passage: any combination, remembered by list name
 let pgSets=new Set(store.get("bd-pgsets",[]).map(n=>n.replace(" · names"," names")));
 const findWord=w=>{for(const t of [...(pgOn?pgChosen():[]),SETS[setIdx],...SETS])for(const it of t.items)if(it[0]===w)return it;return [w,"",""]};
@@ -4864,7 +4900,7 @@ function pgNext(){
     if(alt){pool=pgPoolAt(alt);toast(`No ${LV_NAME[pgLevel]} passage for these words yet, so here's ${alt===1?"an easy":"a "+LV_NAME[alt]} one`)}
   }
   if(!pool.length){
-    pgCur=null;$("pgFocus").hidden=true;$("pgText").innerHTML=`<div class="pgempty">${names.length?"No passage uses enough words from these lists yet. Add another list, like Lesson 3, 4, 5, 6 or 7.":"Pick at least one word list above."}</div>`;
+    pgCardClose(true);pgCur=null;$("pgFocus").hidden=true;$("pgText").innerHTML=`<div class="pgempty">${names.length?"No passage uses enough words from these lists yet. Add another list, like Lesson 3, 4, 5, 6 or 7.":"Pick at least one word list above."}</div>`;
     $("pgBank").innerHTML="";$("pgMeta").textContent="";$("pgScore").textContent="";$("pgDone").textContent="";$("pgDone").className="verdict";$("pgTrans").hidden=true;if(names.length&&tkSample&&!pgGenBusy)pgGenerate(true);return;
   }
   let p;
@@ -4881,12 +4917,12 @@ function pgNext(){
   p.t.split("\n").forEach((line,li)=>{line.split(/(\[[^\]]+\])/).forEach(part=>{if(!part)return;
     if(part[0]==="["){const w=part.slice(1,-1);toks.push(W.has(w)?{w,line:li}:{txt:w,line:li})}else toks.push({txt:part,line:li})})});
   pgCur={p,toks,targets:toks.map((t,i)=>t.w?i:-1).filter(i=>i>=0),done:new Set()};
-  pgSelW=-1;pgSelC=null;pgMiss=0;pgCur.missed=new Set();pgKeySet(false,true);
+  pgSelW=-1;pgMiss=0;pgCur.missed=new Set();pgKeySet(false,true);
   $("pgMeta").textContent=(pgOrder==="weak"?`Passage ${pgSeen}, weak words first`:`Passage ${pgSeen} of ${pool.length}`)+(p.gen?" · written for you":"");
   pgRenderFocus();
   $("pgDone").textContent="";$("pgDone").className="verdict";
   $("pgTrans").hidden=true;$("pgTrans").textContent=p.en;$("pgShowTr").textContent="Show translation";
-  pgRenderText(true);pgRenderBank(true);pgScore();
+  pgCardClose(true);pgCur.opts={};pgRenderText(true);pgScore();
 }
 const pgGloss=w=>{const it=findWord(w);return pgKind==="py"?showPy(it[1]):bareMean(it[2])};
 // first sense only, so the English under a word stays short
@@ -4917,9 +4953,8 @@ function lkIndex(){
   return LK;
 }
 function pgLookup(el){
-  const box=$("pgText"),old=box.querySelector(".pglook");
-  const was=box.querySelector(".c.look[data-first]");
-  box.querySelectorAll(".c.look").forEach(x=>{x.classList.remove("look");delete x.dataset.first});if(old)old.remove();
+  const box=$("pgText"),was=box.querySelector(".c.look[data-first]");
+  pgCardClose(true);
   if(was===el)return; // tapping the same word again closes it
   const L=lkIndex(),sib=[...box.querySelectorAll(`.c[data-t="${el.dataset.t}"]`)],k=sib.indexOf(el);
   const run=[];// the characters around this one in the same stretch of text
@@ -4930,31 +4965,91 @@ function pgLookup(el){
   outer:for(let n=Math.min(4,text.length);n>1;n--)for(let st=Math.max(0,pos-n+1);st<=pos&&st+n<=text.length;st++){const c=text.slice(st,st+n);if(c==="十分"&&text[st+n]==="钟")continue;if(L.has(c)){s0=st;len=n;break outer}}
   const w=text.slice(s0,s0+len),hit=L.get(w);
   const cells=sib.slice(a+s0,a+s0+len);cells.forEach(x=>x.classList.add("look"));el.dataset.first="";
-  const p=document.createElement("div");p.className="pglook";p.setAttribute("role","dialog");
-  // each character's own meaning, using the reading it has in this word (么 in 什么 is me, not má)
-  const sy=hit?hit.py.split(/\s+/).flatMap(x=>{const out=[];let m;const re=/[^aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]*[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+(?:ng|n(?![aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])|r(?![aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]))?/gi;while((m=re.exec(x)))out.push(m[0]);return out}):[];
-  const partOf=(ch,i)=>{const all=LKALL.get(ch)||[],want=sy.length===len?lkBare(sy[i]):"";const m=want&&all.filter(x=>lkBare(x.py)===want).sort((a,b)=>a.r-b.r)[0];return m?{py:m.py,en:m.en}:L.get(ch)};
-  const parts=len>1?`<div class="parts">${[...w].map((ch,i)=>{const x=partOf(ch,i);return `<div><span class="zh">${ch}</span>${x?`${x.py}  ${x.en.split(/;\s*/)[0]}`:""}</div>`}).join("")}</div>`:"";
-  p.innerHTML=`<div class="hd"><span class="hz">${w}</span><span class="py">${hit?hit.py:""}</span><button class="say" aria-label="Hear ${w}"><svg class="ico"><use href="#i-sound"/></svg></button></div>
-    <div class="en">${hit?hit.en:"Not in the dictionary."}</div>${parts}${hit&&hit.book?`<div class="src">In your list: ${hit.book}</div>`:""}`;
-  p.querySelector(".say").onclick=e=>{e.stopPropagation();speak(w)};
-  p.onclick=e=>e.stopPropagation();
-  box.appendChild(p);
-  const r=cells[0].getBoundingClientRect(),br=box.getBoundingClientRect();
-  let left=r.left-br.left-8;left=Math.max(8,Math.min(left,box.clientWidth-p.offsetWidth-8));
-  p.style.left=left+"px";p.style.top=(r.bottom-br.top+6)+"px";
+  const c=pgCardEl();c.className="";
+  c.innerHTML=pgInfoHtml(w,hit?hit.py:"",hit?hit.en:"Not in the dictionary.",hit&&hit.book);pgCardWire(w);pgCardShow(cells[0]);
   speak(w);
 }
-document.addEventListener("click",e=>{const b=$("pgText");if(b&&!e.target.closest(".pglook")&&!e.target.closest(".c")){const o=b.querySelector(".pglook");if(o){o.remove();b.querySelectorAll(".c.look").forEach(x=>{x.classList.remove("look");delete x.dataset.first})}}});
+/* the word card: stays at the bottom of the screen, so the passage never has to scroll away */
+let pgCardT=0;
+function pgCardEl(){let c=$("pgCard");if(!c){c=document.createElement("div");c.id="pgCard";c.hidden=true;c.setAttribute("role","dialog");c.setAttribute("aria-label","Word");document.body.appendChild(c)}return c}
+function pgCardClose(quiet){clearTimeout(pgCardT);const c=pgCardEl();c.hidden=true;$("pg").style.paddingBottom="";
+  $("pgText").querySelectorAll(".c.look").forEach(x=>{x.classList.remove("look");delete x.dataset.first});
+  const had=pgSelW>=0;pgSelW=-1;if(had&&!quiet&&pgCur)pgRenderText();else $("pgText").querySelectorAll(".w.sel").forEach(x=>x.classList.remove("sel"))}
+function pgCardShow(el){
+  const c=pgCardEl(),fresh=c.hidden;c.hidden=false;if(!fresh)c.style.animation="none";else c.style.animation="";
+  const r=$("pg").getBoundingClientRect(),w=Math.min(620,r.width);c.style.width=w+"px";c.style.left=r.left+(r.width-w)/2+"px";
+  $("pg").style.paddingBottom=c.offsetHeight+24+"px";
+  // scroll only if the word is hidden behind the card or off the top
+  const top=c.getBoundingClientRect().top,b=el.getBoundingClientRect();
+  if(b.bottom>top-26)window.scrollBy({top:b.bottom-top+90,behavior:"smooth"});else if(b.top<30)window.scrollBy({top:b.top-90,behavior:"smooth"});
+}
+const PC_SAY='<button class="pcSay" aria-label="Hear it"><svg class="ico"><use href="#i-sound"/></svg></button>',PC_X='<button class="pcX" aria-label="Close">✕</button>';
+function pgCardWire(w){const c=pgCardEl(),y=c.querySelector(".pcSay");if(y)y.onclick=()=>speak(w);c.querySelector(".pcX").onclick=()=>pgCardClose()}
+// what a word means, with each character on its own below
+function pgInfoHtml(w,py,en,book){
+  const t=document.createElement("div");t.innerHTML=lkCardHtml(w);const parts=t.querySelector(".parts");
+  return `<div class="pcTop"><span class="hz${[...w].length>3?" long":""}">${w}</span><span class="mid"><span class="py">${exEsc(py)}</span><span class="en">${exEsc(en)}</span></span>${PC_SAY}${PC_X}</div>${parts?parts.outerHTML:""}${book?`<div class="src">In your list: ${exEsc(book)}</div>`:""}`;
+}
+const pgWordEl=i=>$("pgText").querySelectorAll(".w")[pgCur.targets.indexOf(i)];
+const pgLeft=()=>pgCur.targets.filter(i=>!pgCur.done.has(i));
+// the next unanswered word after this one, going back to the top at the end
+function pgNextWord(i){const L=pgLeft(),w=pgCur.toks[i].w;return L.find(x=>x>i&&pgCur.toks[x].w!==w)??L.find(x=>pgCur.toks[x].w!==w)??-1}
+function pgInfo(i){
+  clearTimeout(pgCardT);if(pgSelW===i){pgCardClose();return}
+  pgCardClose(true);pgSelW=i;pgRenderText();const w=pgCur.toks[i].w,it=findWord(w),c=pgCardEl();c.className="";
+  c.innerHTML=pgInfoHtml(w,showPy(it[1]),it[2],"")+(pgLeft().length&&!pgKeyOn?'<div class="pcFoot"><button class="btn primary pcGo">Next word</button></div>':"");
+  pgCardWire(w);const g=c.querySelector(".pcGo");if(g)g.onclick=()=>{const n=pgNextWord(i);n>=0?pgAskWord(n):pgAskWord(pgLeft()[0])};
+  pgCardShow(pgWordEl(i));speak(w);
+}
+function pgChoices(w){
+  if(pgCur.opts[w])return pgCur.opts[w];
+  const right=pgGloss(w),seen=new Set([right.toLowerCase()]),out=[right];
+  const near=shuffled(pgWordsIn().filter(x=>x!==w)),more=shuffled([...pgWords()]),any=shuffled(SETS[0].items.map(x=>x[0]));
+  for(const x of [...near,...more,...any]){if(out.length>3)break;const g=pgGloss(x);if(!g||seen.has(g.toLowerCase()))continue;seen.add(g.toLowerCase());out.push(g)}
+  return pgCur.opts[w]=shuffled(out);
+}
+function pgAskWord(i){
+  pgCardClose(true);pgSelW=i;pgRenderText();
+  const w=pgCur.toks[i].w,right=pgGloss(w),c=pgCardEl();c.className="";
+  c.innerHTML=`<div class="pcTop"><span class="hz${[...w].length>3?" long":""}">${w}</span><span class="mid"><span class="q">${pgKind==="py"?"Which pinyin?":"What does it mean?"}</span></span>${pgKind==="py"?"":PC_SAY}${PC_X}</div>
+    <div class="pcOpts${pgKind==="py"?" py":""}">${pgChoices(w).map(g=>`<button>${exEsc(g)}</button>`).join("")}</div>
+    <div class="pcFoot"><button class="btn quiet pcShow">I don't know</button><button class="btn quiet pcSkip">Skip</button></div>`;
+  pgCardWire(w);
+  const miss=()=>{if(!pgCur.missed.has(w)){pgMiss++;pgCur.missed.add(w);pgWeakMiss[w]=Math.min(4,(pgWeakMiss[w]||0)+1);pgWeakSave()}pgScore()};
+  const B=[...c.querySelectorAll(".pcOpts button")];
+  B.forEach((b,k)=>b.onclick=()=>{
+    if(pgCur.opts[w][k]===right){B.forEach(x=>x.disabled=true);b.classList.add("right");pgSolved(i,!pgCur.missed.has(w))}
+    else{b.disabled=true;b.classList.add("wrong");replay(b,"shake");miss()}});
+  c.querySelector(".pcShow").onclick=()=>{miss();pgSolved(i,false)};
+  const sk=c.querySelector(".pcSkip");const n=pgNextWord(i);if(n<0)sk.remove();else sk.onclick=()=>pgAskWord(n);
+  pgCardShow(pgWordEl(i));
+}
+// every copy of the word is filled in at once, then the card moves on by itself
+function pgSolved(i,first){
+  const w=pgCur.toks[i].w,it=findWord(w);
+  if(first&&pgWeakMiss[w]){pgWeakMiss[w]=Math.max(0,pgWeakMiss[w]-.5);if(!pgWeakMiss[w])delete pgWeakMiss[w];pgWeakSave()}
+  pgCur.targets.forEach(x=>{if(pgCur.toks[x].w===w)pgCur.done.add(x)});
+  // filling in labels makes lines taller: hold the word where it was on screen
+  const y0=pgWordEl(i).getBoundingClientRect().top;pgRenderText();pgScore();$("pgText").style.transition="none";const dy=pgWordEl(i).getBoundingClientRect().top-y0;if(Math.abs(dy)>2)window.scrollBy(0,dy);
+  $("pgText").querySelectorAll(".w.done").forEach(x=>{if(x.dataset.w===w)x.style.animation=""});
+  const left=pgLeft().length,c=pgCardEl(),go=()=>{if(!pgOn||!pgCur)return;const n=pgNextWord(i);n>=0?pgAskWord(n):pgCardClose()};
+  c.className="ok";
+  c.innerHTML=pgInfoHtml(w,showPy(it[1]),it[2],"")+`<div class="pcFoot">${left?'<button class="btn primary pcGo">Next word</button>':'<button class="btn pcClose">Read it again</button><button class="btn primary pcNew">New passage</button>'}</div>`;
+  pgCardWire(w);pgCardShow(pgWordEl(i));speak(w);
+  if(left){c.querySelector(".pcGo").onclick=go;if(first)pgCardT=setTimeout(go,1500)} // got it right first time: moves on by itself. Otherwise it waits, so there's time to read it
+  else{pgFinish();c.querySelector(".pcClose").onclick=()=>pgCardClose();c.querySelector(".pcNew").onclick=()=>{pgCardClose(true);$("pgNew").click();window.scrollTo({top:0,behavior:"smooth"})}}
+}
+document.addEventListener("click",e=>{const c=$("pgCard");if(!pgOn||!c||c.hidden)return;
+  if(e.composedPath().some(x=>x===c||x.classList&&(x.classList.contains("c")||x.classList.contains("w"))))return;pgCardClose()});
 function pgRenderText(first){
   const box=$("pgText");box.innerHTML="";box.classList.toggle("solved",pgCur.done.size>0);box.classList.toggle("keyed",pgKeyOn);let line=-1,ln=null;
   pgCur.toks.forEach((t,i)=>{
     if(t.line!==line){line=t.line;ln=document.createElement("span");ln.className="ln";box.appendChild(ln)}
     if(!t.w){pgKeyOn?pgPlainKey(ln,t.txt,i):pgPlain(ln,t.txt,i);return}
     const b=document.createElement("button");b.type="button";b.className="w";b.textContent=t.w;b.dataset.w=t.w;
-    if(pgCur.done.has(i)){b.classList.add("done");const it=findWord(t.w),gp=showPy(it[1]),ge=pgShort(it[2]);b.innerHTML=`<span class="sz p">${gp}</span><span class="sz e">${ge}</span>${t.w}<span class="gp">${gp}</span><span class="ge">${ge}</span>`;b.disabled=true;if(!first)b.style.animation="none"}
+    if(pgCur.done.has(i)){b.classList.add("done");const it=findWord(t.w),gp=showPy(it[1]),ge=pgShort(it[2]);b.innerHTML=`<span class="sz p">${gp}</span><span class="sz e">${ge}</span>${t.w}<span class="gp">${gp}</span><span class="ge">${ge}</span>`;b.onclick=()=>pgInfo(i);if(!first)b.style.animation="none";if(i===pgSelW)b.classList.add("sel")}
     else{if(pgKeyOn){const it=findWord(t.w);b.classList.add("key");b.innerHTML=pgLabels(showPy(it[1]),pgShort(it[2]),t.w)}
-      if(i===pgSelW)b.classList.add("sel");b.onclick=()=>{pgSelW=pgSelW===i?-1:i;pgTry()}}
+      if(i===pgSelW)b.classList.add("sel");b.onclick=()=>pgSelW===i?pgCardClose():pgKeyOn?pgInfo(i):pgAskWord(i)}
     ln.appendChild(b);
   });
   if(pgKeyOn){pgSandhi(box);pgHow(box)}
@@ -4982,31 +5077,6 @@ function pgSandhi(box){
     const p=(n.querySelector(".gp")||{}).textContent||"",m=p.normalize("NFD").match(/[\u0300\u0301\u0304\u030c]/),four=m&&m[0]==="\u0300"||w==="一"&&/^[个]/.test(n.dataset.w||"");
     const v=w==="一"?(four?"yí":m?"yì":"yī"):(four?"bú":"bù");el.querySelectorAll(".gp,.sz.p").forEach(x=>x.textContent=v)});
 }
-function pgRenderBank(first){
-  // one chip per distinct word; it disappears when every copy of that word is matched
-  const left=new Map();pgCur.targets.forEach(i=>{const w=pgCur.toks[i].w;if(!pgCur.done.has(i))left.set(w,(left.get(w)||0)+1)});
-  if(first){pgCur.chips=shuffled([...new Set(pgCur.targets.map(i=>pgCur.toks[i].w))])}
-  $("pgBank").innerHTML="";
-  pgCur.chips.forEach((w,k)=>{const b=document.createElement("button");b.type="button";b.textContent=pgGloss(w);b.dataset.w=w;
-    if(pgKind==="py")b.classList.add("py");if(!left.has(w))b.classList.add("used");if(w===pgSelC)b.classList.add("sel");
-    if(first)b.style.animationDelay=`${k*30}ms`;else b.style.animation="none";
-    b.onclick=()=>{pgSelC=pgSelC===w?null:w;pgTry()};$("pgBank").appendChild(b)});
-}
-function pgTry(){
-  if(pgSelW>=0&&pgSelC){
-    const w=pgCur.toks[pgSelW].w,ok=w===pgSelC||pgGloss(w)===pgGloss(pgSelC);
-    if(ok){if(!pgCur.missed.has(w)&&pgWeakMiss[w]){pgWeakMiss[w]=Math.max(0,pgWeakMiss[w]-.5);if(!pgWeakMiss[w])delete pgWeakMiss[w];pgWeakSave()}
-      pgCur.done.add(pgSelW);pgSelW=-1;pgSelC=null;pgRenderText();pgRenderBank();
-      const el=[...$("pgText").querySelectorAll(".w")].find((x,k)=>x.classList.contains("done")&&x.dataset.w===w&&x.style.animation);if(el)el.style.animation="";}
-    else{pgMiss++;const wi=pgSelW,cw=pgSelC,mw=pgCur.toks[wi].w;
-      if(!pgCur.missed.has(mw)){pgCur.missed.add(mw);pgWeakMiss[mw]=Math.min(4,(pgWeakMiss[mw]||0)+1);pgWeakSave()}pgSelW=-1;pgSelC=null;pgRenderText();pgRenderBank();
-      const wb=[...$("pgText").querySelectorAll(".w")][pgCur.targets.indexOf(wi)];
-      const cb=[...$("pgBank").querySelectorAll("button")].find(x=>x.dataset.w===cw);
-      [wb,cb].forEach(x=>x&&replay(x,"shake"))}
-    pgScore();
-    if(pgCur.done.size===pgCur.targets.length)pgFinish();
-  } else {pgRenderText();pgRenderBank()}
-}
 function pgRenderFocus(){
   pgSummary();const f=$("pgFocus");document.querySelectorAll("#pgOrder button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===pgOrder));
   if(pgOrder!=="weak"||!pgCur){f.hidden=true;return}
@@ -5014,11 +5084,12 @@ function pgRenderFocus(){
   f.hidden=false;
   f.innerHTML=ws.length?`<span>Focus words in this passage</span>${ws.slice(0,8).map(([w])=>`<span class="zh">${w}</span>`).join("")}`:`<span class="none">No weak words left in these lists. Nice work.</span>`;
 }
-function pgScore(){$("pgAsk").hidden=pgCur.done.size>0;$("pgScore").innerHTML=`<b>${pgCur.done.size}</b> of ${pgCur.targets.length} matched${pgMiss?`, ${pgMiss} wrong`:""}`}
+const pgWordsIn=()=>[...new Set(pgCur.targets.map(i=>pgCur.toks[i].w))];
+function pgScore(){const all=pgWordsIn(),d=all.filter(w=>pgCur.targets.every(i=>pgCur.toks[i].w!==w||pgCur.done.has(i))).length;$("pgScore").innerHTML=`<b>${d}</b> of ${all.length}${pgMiss?` · ${pgMiss} missed`:" words"}`}
 function pgFinish(){
   const v=$("pgDone");v.className="verdict "+(pgMiss<=1?"ok":"no");
   const mw=[...pgCur.missed];
-  v.innerHTML=pgMiss===0?"Every word matched on the first try.":`All matched with ${pgMiss} miss${pgMiss===1?"":"es"}.`+(mw.length?` Missed: <span class="zh">${mw.join("、")}</span>. They'll come back in more passages.`:"");
+  v.innerHTML=pgMiss===0?"Every word right on the first try.":`All done, with ${pgMiss} missed.`+(mw.length?` Missed: <span class="zh">${mw.join("、")}</span>. They'll come back in more passages.`:"");
   $("pgTrans").hidden=false;$("pgShowTr").textContent="Hide translation";
 }
 function exitPg(){pgOn=false;try{speechSynthesis.cancel()}catch(e){}$("pg").hidden=true;$("practice").hidden=false;load();window.scrollTo({top:0})}
@@ -5029,7 +5100,7 @@ async function pgGenerate(auto){
   if(pgGenBusy)return;const ch=pgChosen();if(!ch.length)return;
   if(!tkSample){toast(auto?"No passage for these lists yet. Open Brush Drill in Claude to have one written.":"Writing new passages needs the Claude version of Brush Drill (not the offline copy).");return}
   pgGenBusy=true;const lv0=pgLevel,btn=$("pgGen");btn.disabled=true;btn.textContent="Writing…";
-  if(auto||!pgCur){$("pgText").innerHTML=`<div class="pgempty">Writing a new passage with ${exEsc(ch.map(t=>t.name).join(", "))} words…</div>`;$("pgBank").innerHTML=""}
+  pgCardClose(true);if(auto||!pgCur){$("pgText").innerHTML=`<div class="pgempty">Writing a new passage with ${exEsc(ch.map(t=>t.name).join(", "))} words…</div>`;$("pgBank").innerHTML=""}
   try{
     const focus=ch.flatMap(t=>t.items),fw=new Set(focus.map(x=>x[0]));
     const top=Math.max(0,...pgFocusLessons()),earlier=new Set();
@@ -5068,12 +5139,12 @@ $("pgGen").onclick=()=>pgGenerate(false);
 $("pgHear").onclick=()=>pgCur&&speak(pgCur.p.t.replace(/[\[\]]/g,"").replace(/^[^：\n]+：/gm,"").replace(/\n/g,"。"));
 // pinyin above and English below every word, right in the passage, to check your reading; tap again to hide
 let pgKeyOn=false;
-function pgKeySet(on,quiet){pgKeyOn=on&&!!pgCur;$("pgKeyBtn").setAttribute("aria-pressed",pgKeyOn);$("pgKeyBtn").textContent=pgKeyOn?"Hide pinyin + English":"Show pinyin + English";if(!quiet&&pgCur)pgRenderText()}
+function pgKeySet(on,quiet){pgKeyOn=on&&!!pgCur;$("pgKeyBtn").setAttribute("aria-pressed",pgKeyOn);$("pgKeyBtn").textContent=pgKeyOn?"Hide pinyin + English":"Show pinyin + English";if(!quiet&&pgCur){pgCardClose(true);pgRenderText()}}
 $("pgKeyBtn").onclick=()=>pgKeySet(!pgKeyOn);
 $("pgShowTr").onclick=()=>{if(!pgCur)return;const h=!$("pgTrans").hidden;$("pgTrans").hidden=h;$("pgShowTr").textContent=h?"Show translation":"Hide translation"};
 document.querySelectorAll("#pgOrder button").forEach(b=>b.onclick=()=>{pgOrder=b.dataset.o;store.set("bd-pgorder",pgOrder);pgQueue=[];pgSeen=0;pgRecent=[];pgNext()});
 document.querySelectorAll("#pgKind button").forEach(b=>b.onclick=()=>{pgKind=b.dataset.k;store.set("bd-pgkind",pgKind);pgSummary();
-  document.querySelectorAll("#pgKind button").forEach(x=>x.setAttribute("aria-pressed",x===b));pgSelC=null;if(pgCur){pgRenderText();pgRenderBank()}});
+  document.querySelectorAll("#pgKind button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(pgCur){pgCur.opts={};pgCardClose(true);pgRenderText()}});
 
 /* ---------- word list ---------- */
 let wlOn=false,wlHide=store.get("bd-wlhide",""),wlPeek=new Set();
@@ -6469,6 +6540,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="fb38d7cfe8";
+window.BD_VERSION="5993a84c0b";
 </script>
 </body></html>
