@@ -360,12 +360,12 @@ input[type="range"]{width:130px;accent-color:var(--jade)}
 .pgtext{line-height:3.4}
 .pgtext .w.done{text-align:center;margin:0 4px}
 /* a solved word shows its pinyin above and English below; invisible sizers make the word as wide as its longest label */
-.pgtext .w .sz{display:block;height:0;overflow:hidden;visibility:hidden;font-family:var(--f-ui);white-space:nowrap;line-height:1}
-.pgtext .w .sz.p{font-size:.6rem;font-weight:600}
-.pgtext .w .sz.e{font-size:.5rem}
-.pgtext .w .gp,.pgtext .w .ge{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--f-ui);line-height:1;white-space:nowrap}
-.pgtext .w .gp{bottom:100%;padding-bottom:3px;font-size:.6rem;font-weight:600;color:var(--jade)}
-.pgtext .w .ge{top:100%;padding-top:4px;font-size:.5rem;color:var(--muted)}
+.pgtext .w .sz,.pgtext .kw .sz{display:block;height:0;overflow:hidden;visibility:hidden;font-family:var(--f-ui);white-space:nowrap;line-height:1}
+.pgtext .w .sz.p,.pgtext .kw .sz.p{font-size:.6rem;font-weight:600}
+.pgtext .w .sz.e,.pgtext .kw .sz.e{font-size:.5rem}
+.pgtext .w .gp,.pgtext .w .ge,.pgtext .kw .gp,.pgtext .kw .ge{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--f-ui);line-height:1;white-space:nowrap}
+.pgtext .w .gp,.pgtext .kw .gp{bottom:100%;padding-bottom:3px;font-size:.6rem;font-weight:600;color:var(--jade)}
+.pgtext .w .ge,.pgtext .kw .ge{top:100%;padding-top:4px;font-size:.5rem;color:var(--muted)}
 .pgbank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .pgbank button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:8px 12px;font-size:.92rem}
 .pgbank button.py{font-size:1.05rem}
@@ -611,7 +611,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.015em}
 .pgtext{border-radius:18px;background:var(--well);border:2px solid var(--line)}
 .pgtext .w{border-bottom:3px solid var(--sun)}
 .pgtext .w.sel{background:var(--sun-soft);border-bottom-color:var(--sun-d)}
-.pgtext .w .gp{color:var(--sky-d)}
+.pgtext .w .gp,.pgtext .kw .gp{color:var(--sky-d)}
 .pgtext .c.look{background:var(--sun-soft);color:var(--ink)}
 .pglook{border:2px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line)}
 .pglook .py{color:var(--sky)}
@@ -1112,8 +1112,9 @@ html,body,button,a,select,label,input,.tabbar,.seg{touch-action:manipulation}
 .ppblank.ppok,.ppblank.ppno{border-radius:8px;padding:0 4px}
 .wex{background:var(--well);border-radius:16px;padding:10px 14px;animation:yay .3s ease-out}.wexh{font-size:.8rem;font-weight:800;color:var(--muted);margin-bottom:2px}.wexrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.wex .say{border:2px solid var(--line);background:var(--card);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;color:var(--sky-d);flex:0 0 auto}
 .pgkeyrow{display:flex;justify-content:flex-end;margin-bottom:-6px}
-.pgkey{background:var(--well);border:2px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.pgkl{padding:4px 0;border-bottom:1px dashed var(--line)}.pgkl>b{display:block;font-size:1.05rem;color:var(--muted)}.pgkl>b small{color:var(--sky-d);font-weight:700}.pgkl .spws{justify-content:flex-start}
+.pgtext .kw{position:relative;display:inline-block;line-height:1.3;text-align:center;margin:0 4px;vertical-align:baseline;border-bottom:3px solid transparent}
+.pgtext .w.key{text-align:center;margin:0 4px}
+.pgtext .nb{white-space:nowrap}
 .omsay{font-size:1.45rem;line-height:1.7}.ompy{color:var(--sky-d);font-weight:700;font-size:.95rem;margin-top:2px}
 mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(--sun-d);border-radius:4px;padding:0 2px}
 .omchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -1508,7 +1509,6 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
         <div class="pgfocus" id="pgFocus" hidden></div><span class="meta" id="pgMeta" hidden></span>
         <div class="pgkeyrow"><button class="peek" id="pgKeyBtn" aria-pressed="false">Show pinyin + English</button></div>
         <div class="pgtext zh" id="pgText"></div>
-        <div class="pgkey" id="pgKey" hidden></div>
         <p class="tqask" id="pgAsk">Tap an underlined word, then its meaning. Tap any other character to look it up.</p>
         <div class="pgbank" id="pgBank"></div>
         <div class="verdict" id="pgDone" aria-live="polite"></div>
@@ -2963,7 +2963,7 @@ function spWords(zh){
   while(i<ch.length){
     if(!/[㐀-鿿]/.test(ch[i])){out.push({p:ch[i]});i++;continue}
     // numbers first, so 十分钟 reads 十 + 分钟 (ten minutes), not 十分 (very) + 钟 (clock)
-    {const nm=ch.slice(i).join("").match(/^[一二两三四五六七八九十百零]+(?=分钟|米|个|点|号|月|年|天|岁|块|路|张)/);
+    {const nm=ch.slice(i).join("").match(/^[一二两三四五六七八九十百零]+(?=分钟|米|个|点(?!儿)|号|月|年|天|岁|块|路|张)/);
     if(nm&&ch[i-1]!=="第"){const v=zhVal(nm[0]);out.push({w:nm[0],en:v===null?"":spNumEn(v),dpy:spNumPy(nm[0],ch[i+nm[0].length])});i+=nm[0].length;continue}}
     let n=Math.min(4,ch.length-i),w=null;
     for(;n>0;n--){const c=ch.slice(i,i+n).join("");if(!/^[㐀-鿿]+$/.test(c))continue;if(SP_NAMES[c]||SP_GL[c]||L.has(c)||n===1){w=c;break}}
@@ -4717,7 +4717,7 @@ function pgNext(){
   p.t.split("\n").forEach((line,li)=>{line.split(/(\[[^\]]+\])/).forEach(part=>{if(!part)return;
     if(part[0]==="["){const w=part.slice(1,-1);toks.push(W.has(w)?{w,line:li}:{txt:w,line:li})}else toks.push({txt:part,line:li})})});
   pgCur={p,toks,targets:toks.map((t,i)=>t.w?i:-1).filter(i=>i>=0),done:new Set()};
-  pgSelW=-1;pgSelC=null;pgMiss=0;pgCur.missed=new Set();if(typeof pgKeySet==="function")pgKeySet(false);
+  pgSelW=-1;pgSelC=null;pgMiss=0;pgCur.missed=new Set();pgKeySet(false,true);
   $("pgMeta").textContent=(pgOrder==="weak"?`Passage ${pgSeen}, weak words first`:`Passage ${pgSeen} of ${pool.length}`)+(p.gen?" · written for you":"");
   pgRenderFocus();
   $("pgDone").textContent="";$("pgDone").className="verdict";
@@ -4786,12 +4786,37 @@ function pgRenderText(first){
   const box=$("pgText");box.innerHTML="";box.classList.toggle("solved",pgCur.done.size>0);let line=-1,ln=null;
   pgCur.toks.forEach((t,i)=>{
     if(t.line!==line){line=t.line;ln=document.createElement("span");ln.className="ln";box.appendChild(ln)}
-    if(!t.w){pgPlain(ln,t.txt,i);return}
+    if(!t.w){pgKeyOn?pgPlainKey(ln,t.txt,i):pgPlain(ln,t.txt,i);return}
     const b=document.createElement("button");b.type="button";b.className="w";b.textContent=t.w;b.dataset.w=t.w;
     if(pgCur.done.has(i)){b.classList.add("done");const it=findWord(t.w),gp=showPy(it[1]),ge=pgShort(it[2]);b.innerHTML=`<span class="sz p">${gp}</span><span class="sz e">${ge}</span>${t.w}<span class="gp">${gp}</span><span class="ge">${ge}</span>`;b.disabled=true;if(!first)b.style.animation="none"}
-    else{if(i===pgSelW)b.classList.add("sel");b.onclick=()=>{pgSelW=pgSelW===i?-1:i;pgTry()}}
+    else{if(pgKeyOn){const it=findWord(t.w);b.classList.add("key");b.innerHTML=pgLabels(showPy(it[1]),pgShort(it[2]),t.w)}
+      if(i===pgSelW)b.classList.add("sel");b.onclick=()=>{pgSelW=pgSelW===i?-1:i;pgTry()}}
     ln.appendChild(b);
   });
+  if(pgKeyOn){pgSandhi(box);pgHow(box)}
+  // keep a comma or full stop on the same line as the word before it
+  box.querySelectorAll(".w,.kw").forEach(el=>{const n=el.nextSibling;if(!n||n.nodeType!==3)return;
+    let r="",x=n;while(x&&x.nodeType===3&&/^[，。！？、：；”’》」』）…]$/.test(x.data[0]||"")){r+=x.data[0];if(x.data.length>1){x.data=x.data.slice(1);break}const y=x.nextSibling;x.remove();x=y}
+    if(!r)return;const nb=document.createElement("span");nb.className="nb";el.replaceWith(nb);nb.append(el,r)});
+}
+const pgLabels=(p,e,w)=>`<span class="sz p">${exEsc(p)}</span><span class="sz e">${exEsc(e)}</span>${w}<span class="gp">${exEsc(p)}</span><span class="ge">${exEsc(e)}</span>`;
+// words that aren't part of the matching get the same labels: pinyin above, English below. Each character can still be tapped.
+function pgPlainKey(ln,txt,ti){
+  const tmp=document.createElement("span");pgPlain(tmp,txt,ti);const nodes=[...tmp.childNodes];let k=0;
+  const prev=pgCur.toks[ti-1],afterVerb=txt[0]==="得"&&prev&&prev.w&&prev.line===pgCur.toks[ti].line&&/^得[很不真太好早晚怎非]/.test(txt);
+  spWords(txt).forEach((x,n)=>{
+    if(!x.w){ln.append(nodes[k++]);return}
+    const g=document.createElement("span");g.className="kw";g.dataset.w=x.w;g.innerHTML=pgLabels(n===0&&afterVerb?"de":x.dpy||"",pgShort(x.en||"")||x.en||"","");
+    const at=g.querySelector(".gp");for(const c of x.w)g.insertBefore(nodes[k++],at);ln.appendChild(g)});
+}
+// 多 before 大 / 长 asks "how": 多大 how old, 多长 how long
+function pgHow(box){box.querySelectorAll('.w[data-w="多"],.kw[data-w="多"]').forEach(el=>{const n=el.nextSibling;if(n&&n.nodeType===1&&/^[大长远高]/.test(n.dataset.w||""))el.querySelectorAll(".ge,.sz.e").forEach(x=>x.textContent="how")})}
+// 一 and 不 change tone with the word right after them: 一件 yí jiàn, 一张 yì zhāng, 不看 bú kàn
+function pgSandhi(box){
+  box.querySelectorAll(".w,.kw").forEach(el=>{const w=el.dataset.w;if(w!=="一"&&w!=="不")return;
+    const n=el.nextSibling;if(!n||n.nodeType!==1||/^[月号]/.test(n.dataset.w||""))return;
+    const p=(n.querySelector(".gp")||{}).textContent||"",m=p.normalize("NFD").match(/[\u0300\u0301\u0304\u030c]/),four=m&&m[0]==="\u0300"||w==="一"&&/^[个]/.test(n.dataset.w||"");
+    const v=w==="一"?(four?"yí":m?"yì":"yī"):(four?"bú":"bù");el.querySelectorAll(".gp,.sz.p").forEach(x=>x.textContent=v)});
 }
 function pgRenderBank(first){
   // one chip per distinct word; it disappears when every copy of that word is matched
@@ -4873,12 +4898,9 @@ Return JSON only: {"t": "the passage with brackets", "en": "a natural English tr
 $("pgNew").onclick=pgNext;
 $("pgGen").onclick=()=>pgGenerate(false);
 $("pgHear").onclick=()=>pgCur&&speak(pgCur.p.t.replace(/[\[\]]/g,"").replace(/^[^：\n]+：/gm,"").replace(/\n/g,"。"));
-// the whole passage with pinyin and English under every word, to check your reading; tap again to go back
+// pinyin above and English below every word, right in the passage, to check your reading; tap again to hide
 let pgKeyOn=false;
-function pgKeySet(on){pgKeyOn=on&&!!pgCur;$("pgKeyBtn").setAttribute("aria-pressed",pgKeyOn);$("pgKeyBtn").textContent=pgKeyOn?"Hide pinyin + English":"Show pinyin + English";
-  $("pgKey").hidden=!pgKeyOn;["pgText","pgAsk","pgBank"].forEach(x=>$(x).hidden=pgKeyOn);if(!pgKeyOn)return;
-  const lines=pgCur.p.t.replace(/[\[\]]/g,"").split("\n").flatMap(l=>{const m=l.match(/^([^：\n]{1,6}：)?(.*)$/);const parts=m[2].match(/[^。！？…]+[。！？…]*[”"』」]?/g)||[m[2]];return parts.map((x,i)=>[i?"":m[1]||"",x])}).filter(x=>x[1].trim());
-  $("pgKey").innerHTML=lines.map(([who,z])=>`<div class="pgkl">${who?`<b><span class="zh">${exEsc(who)}</span> <small>${exEsc(omPyOf(who.replace("：","")))}</small></b>`:""}${spGloss(z,"")}</div>`).join("")+`<div class="pgtrans"><b>English:</b> ${exEsc(pgCur.p.en)}</div>`}
+function pgKeySet(on,quiet){pgKeyOn=on&&!!pgCur;$("pgKeyBtn").setAttribute("aria-pressed",pgKeyOn);$("pgKeyBtn").textContent=pgKeyOn?"Hide pinyin + English":"Show pinyin + English";if(!quiet&&pgCur)pgRenderText()}
 $("pgKeyBtn").onclick=()=>pgKeySet(!pgKeyOn);
 $("pgShowTr").onclick=()=>{if(!pgCur)return;const h=!$("pgTrans").hidden;$("pgTrans").hidden=h;$("pgShowTr").textContent=h?"Show translation":"Hide translation"};
 document.querySelectorAll("#pgOrder button").forEach(b=>b.onclick=()=>{pgOrder=b.dataset.o;store.set("bd-pgorder",pgOrder);pgQueue=[];pgSeen=0;pgRecent=[];pgNext()});
@@ -5783,7 +5805,7 @@ function lkShowAt(h){
   if(top+p.offsetHeight>vh-80&&r.top-p.offsetHeight-8>8)top=r.top-p.offsetHeight-8;
   p.style.left=left+"px";p.style.top=top+"px";
 }
-const LK_ZONES="#exBody,#slBody,#omBody,#exPaper,#mcEx,#rvEx,#pgKey";
+const LK_ZONES="#exBody,#slBody,#omBody,#exPaper,#mcEx,#rvEx";
 let lkDown=null,lkSwallow=false;
 // is looking this up allowed right now? (not the word whose pinyin you're being asked for)
 function lkAllowed(el){
@@ -6271,6 +6293,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="21a216684e";
+window.BD_VERSION="ef6dfee2c4";
 </script>
 </body></html>
