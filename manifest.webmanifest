@@ -5,8 +5,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#dbe7e0",
- "theme_color": "#17382d",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "description": "Chinese character writing practice",
  "icons": [
   {
