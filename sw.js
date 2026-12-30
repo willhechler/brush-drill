@@ -1,5 +1,5 @@
-// Brush Drill offline cache, version e46573320f
-const CACHE="brush-drill-e46573320f";
+// Brush Drill offline cache, version 55d2c59cdc
+const CACHE="brush-drill-55d2c59cdc";
 const FILES=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
