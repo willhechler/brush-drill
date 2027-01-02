@@ -458,7 +458,7 @@ input[type="range"]{width:130px;accent-color:var(--jade)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* narrow screens: the sidebar becomes a header (brand, lesson, activities) and the word strip moves under the work */
-@media (max-width:900px){
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){
   body{padding-block:14px 40px}
   .app{grid-template-columns:minmax(0,1fr);gap:16px}
   .rail{position:static;max-height:none;overflow:visible;display:contents}
@@ -639,7 +639,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.015em}
 
 /* bottom tab bar (portrait iPad and phones) */
 .tabbar,.tabsheet{display:none}
-@media (max-width:900px){
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){
   .menu{display:none!important}
   body{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
   .brand{order:0}
@@ -671,7 +671,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .desk{gap:18px}
 
 /* header: seal, name, lesson and settings on one row on the iPad */
-@media (max-width:900px){
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){
   .app{grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:12px;row-gap:14px;align-items:center}
   .brand{display:contents}
   .brand .book{display:none}
@@ -742,7 +742,7 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 
 /* toast */
 #toast{border-radius:999px;padding:11px 18px;font-weight:600;bottom:calc(96px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 0 rgba(0,0,0,.2)}
-@media (min-width:901px){#toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:901px),(min-width:600px) and (hover:hover) and (pointer:fine){#toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 
 /* summaries */
 .summary .big{font-size:3.2rem}
@@ -752,7 +752,7 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 /* passage chips */
 .pgbank{gap:8px}
 .pgbank button{padding:9px 14px}
-@media (min-width:901px){main>.desk{margin-inline:auto}}
+@media (min-width:901px),(min-width:600px) and (hover:hover) and (pointer:fine){main>.desk{margin-inline:auto}}
 
 /* ===================== Calmer screens =====================
    Settings that change rarely fold into one "options" line; the practice itself gets the room. */
@@ -1232,10 +1232,10 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
 .wlrows .en{line-height:1.35;color:var(--ink)}
 .wlrows .acts button{border-width:1px;border-bottom-width:1px;width:40px;height:40px;border-color:transparent;background:var(--well)}
 /* the lesson progress line belongs to Write and Words */
-@media (max-width:900px){:root:not(.scr-practice):not(.scr-wl) .tally{display:none}
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){:root:not(.scr-practice):not(.scr-wl) .tally{display:none}
   #mcRun>.nav,#rvFlipRow,#rvGrade{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
 /* sidebar fits without scrolling on an iPad on its side */
-@media (min-width:901px){.rail{gap:14px}.menu{gap:1px}.menu button{padding:3px 8px;font-size:.95rem}.menu button .ti{width:30px;height:30px;border-radius:9px}.menu button .ti .ico{width:18px;height:18px}.mhead{margin:7px 0 2px}}
+@media (min-width:901px),(min-width:600px) and (hover:hover) and (pointer:fine){.rail{gap:14px}.menu{gap:1px}.menu button{padding:3px 8px;font-size:.95rem}.menu button .ti{width:30px;height:30px;border-radius:9px}.menu button .ti .ico{width:18px;height:18px}.mhead{margin:7px 0 2px}}
 @media (max-width:560px){
   body{padding-inline:12px}
   .app,.desk{gap:12px}
@@ -1277,7 +1277,7 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
 :root[data-theme="dark"]{--sky-d:#8fbcff}:root[data-theme="dark"] #spTurnWho{color:var(--sun)}
 .rvprompt .rven,.rvprompt .rvzh{padding-inline:34px}
 #toast{width:max-content;max-width:calc(100vw - 32px);white-space:normal;text-align:center;border-radius:12px}
-@media (max-width:900px){#toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){#toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}}
 
 /* ===================== Passage word card: everything about the tapped word, docked where your thumb is ===================== */
 #pgBank{display:none}
@@ -1308,7 +1308,7 @@ mark.omme{background:var(--sun-soft);color:inherit;border-bottom:3px solid var(-
 .pgtext .w{cursor:pointer;-webkit-tap-highlight-color:transparent}.pgtext .c{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pgtext .w::before{content:"";position:absolute;inset:-9px -3px}
 .pgtext .w.sel.key,.pgtext .kw .c.look{box-shadow:0 0 0 2px var(--sky)}
-@media (min-width:901px){#pgCard{bottom:20px}}
+@media (min-width:901px),(min-width:600px) and (hover:hover) and (pointer:fine){#pgCard{bottom:20px}}
 .pgtext .w.sel,.pgtext .c.look{color:var(--card)}
 .pgtext .w.sel.done{box-shadow:0 0 0 1px var(--sky)}
 .pcTop .hz.long{font-size:1.55rem}
@@ -1507,7 +1507,7 @@ input[type="range"]::-moz-range-thumb{width:19px;height:19px;background:var(--ca
 .syncbox{border:0;border-radius:var(--r-lg);box-shadow:0 24px 70px rgba(10,18,45,.28);padding:26px;background:var(--page)}
 .setrow{border-bottom:1px solid var(--line)}
 #toast{border-radius:var(--r);box-shadow:none;font-weight:500}
-@media (max-width:900px){
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){
   .app{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:10px;row-gap:22px}
   .brand h1,.brand>div{display:none}.lessonpick{max-width:none;justify-self:stretch;order:1}
   .brand .setbtn{order:2}
@@ -1521,7 +1521,7 @@ input[type="range"]::-moz-range-thumb{width:19px;height:19px;background:var(--ca
   .tabsheet button:hover{background:var(--well)}.tabsheet button[aria-current="page"]{color:var(--ac);background:var(--ac-soft)}
   .words{margin-top:6px}
 }
-@media (min-width:901px){.app{grid-template-columns:224px minmax(0,1fr);gap:48px;max-width:1140px}.menu button .ti{margin:0}.menu button{min-height:36px}}
+@media (min-width:901px),(min-width:600px) and (hover:hover) and (pointer:fine){.app{grid-template-columns:224px minmax(0,1fr);gap:48px;max-width:1140px}.menu button .ti{margin:0}.menu button{min-height:36px}}
 
 /* the lesson button and the finder it opens */
 .lessonpick{display:block;min-width:0}.lessonpick select{display:none}
@@ -1553,7 +1553,7 @@ input[type="range"]::-moz-range-thumb{width:19px;height:19px;background:var(--ca
 
 /* card screens fill the page, so the answers and the main button sit low and stay put */
 :is(#mc,#tq,#rv,#wo):not([hidden]){min-height:calc(100dvh - 72px)}
-@media (max-width:900px){:is(#mc,#tq,#rv,#wo):not([hidden]){min-height:calc(100dvh - 212px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}}
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){:is(#mc,#tq,#rv,#wo):not([hidden]){min-height:calc(100dvh - 212px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px))}}
 #mcRun,#tqRun,#rvRun,#woRun{flex:1}
 #mcRun>.tqcard,#tqRun>.tqcard,#woRun>.woen{flex:1;justify-content:center;display:flex;flex-direction:column}#rvRun>.rvprompt{flex:1;justify-content:center}
 .qhead:has(+.bar) .seg{border-bottom:0}.qhead:has(+.bar) .seg button[aria-pressed="true"]{box-shadow:none}
@@ -1607,7 +1607,7 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
 .bxkeys,.bxnav{display:none}
 #lkTip{position:fixed;z-index:90;display:flex;align-items:baseline;gap:9px;max-width:min(440px,92vw);padding:8px 13px;border-radius:8px;background:var(--ink);color:var(--page);font-size:.95rem;line-height:1.35;pointer-events:none;box-shadow:0 6px 20px rgba(10,18,40,.18)}#lkTip b{font-size:1.15rem;font-weight:600;white-space:nowrap}#lkTip .p{white-space:nowrap;font-weight:600}#lkTip .e{opacity:.82}
 #lkTipM{position:fixed;z-index:89;height:2px;background:var(--ac);pointer-events:none}
-@media (min-width:901px){
+@media (min-width:901px),(min-width:480px) and (hover:hover) and (pointer:fine){
   html.mouse .bxkeys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px;color:var(--muted);font-size:.86rem}html.mouse .bxkeys[hidden],html.mouse .bxkeys [hidden]{display:none}
   kbd{display:inline-block;min-width:1.7em;padding:1px 6px;margin-right:3px;border:1px solid var(--edge);border-radius:5px;background:var(--well);color:var(--ink);font:500 .82rem/1.5 var(--f-ui,inherit);text-align:center}
   .bxnav{display:flex;gap:2px;position:sticky;top:0;z-index:7;background:var(--page);padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
@@ -1624,12 +1624,48 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
   html.mouse .seg{flex-wrap:wrap;overflow:visible;-webkit-mask:none;mask:none}
   html.mouse .pgtext .c:hover{color:var(--ac)}
 }
-@media (min-width:901px) and (max-height:880px){.rail{gap:10px}.menu button{min-height:30px!important;padding-top:1px;padding-bottom:1px}.mhead{margin:4px 0 0}}
-@media (min-width:901px) and (max-height:700px){.menu button{min-height:26px!important}.menu button .ti{height:24px}}
+@media (min-width:901px) and (max-height:880px),(min-width:600px) and (max-height:880px) and (hover:hover) and (pointer:fine){.rail{gap:10px}.menu button{min-height:30px!important;padding-top:1px;padding-bottom:1px}.mhead{margin:4px 0 0}}
+@media (min-width:901px) and (max-height:700px),(min-width:600px) and (max-height:700px) and (hover:hover) and (pointer:fine){.menu button{min-height:26px!important}.menu button .ti{height:24px}}
 .wdbar .fccount b{color:var(--ac)}.fccount,.fccount b,.meta,.tqscore,.fdL span{font-variant-numeric:normal}
 #practice .words{order:3;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.mark,.due){background:#b5372b;color:#fff}}
 :root[data-theme="dark"] .due{background:#b5372b;color:#fff}
+/* ---------- computer layout: sidebar on the edge, compact headers, room used ---------- */
+@media (min-width:600px) and (hover:hover) and (pointer:fine){
+  html.mouse body{padding:0}
+  html.mouse .app{max-width:none;margin:0;gap:0;grid-template-columns:236px minmax(0,1fr);align-items:stretch}
+  html.mouse .rail{position:sticky;top:0;height:100vh;max-height:none;background:var(--well);border-right:1px solid var(--line);padding:16px 12px 12px;gap:12px;scrollbar-width:thin}
+  html.mouse .rail #lessonBtn{background:var(--page);box-shadow:0 0 0 1px var(--line)}html.mouse .rail #lessonBtn:hover{box-shadow:0 0 0 1px var(--ac)}
+  html.mouse .rail .menu button{font-size:.94rem;min-height:31px;padding:2px 8px;border-radius:7px}html.mouse .rail .menu button:hover:not([aria-current]){background:var(--page)}
+  html.mouse .rail .mhead{padding:0;margin:10px 8px 3px;font-size:.8rem}
+  html.mouse main{padding:26px clamp(20px,3.2vw,48px) 56px}
+  html.mouse main>.desk{max-width:960px;margin-inline:auto;gap:14px}
+  html.mouse .qhead{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;gap:6px 28px;border-bottom:1px solid var(--line);padding:0;min-height:0}
+  html.mouse .qhead h2{font-size:1.5rem;line-height:1.2;padding-bottom:9px;white-space:nowrap}
+  html.mouse .qhead .tools{flex:0 1 auto;width:auto;max-width:100%;margin:0}html.mouse .qhead .seg{border:0;margin:0 0 -1px}html.mouse .qhead .seg button{min-height:36px}
+  html.mouse .sheet{gap:16px}
+  html.mouse .btn:not(.pcGo),html.mouse .bxpick select{min-height:38px}
+  html.mouse :is(#mc,#tq,#wo,#rv,#quiz):not([hidden]){max-width:760px;width:100%;min-height:min(640px,calc(100vh - 82px))}
+  /* exercises and exams */
+  html.mouse .bxpick{margin:0;gap:8px}html.mouse #bx .bar{display:none}
+  html.mouse #bx .sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding-top:0}html.mouse #bx .sheet>*{grid-column:1/-1}
+  html.mouse #bx .sheet>.opts:not([open]){grid-column:1;border:0}html.mouse #bx .opts>summary{padding-block:4px;min-height:34px;justify-content:flex-start}html.mouse #bx .opts .chg{margin-left:4px}html.mouse #bx .opts .sum{flex:0 1 auto}
+  html.mouse #bx .sheet>.opts:not([open])+.tqtop{grid-column:2;gap:20px;align-items:center}
+  html.mouse #bxHint,html.mouse .bxkeys{margin:0;padding:3px 0;font-size:.86rem;text-align:left}
+  html.mouse .bxnav{margin:6px 0 8px;padding:6px 0;border-top:1px solid var(--line)}
+}
+@media (min-width:600px) and (max-width:900px) and (hover:hover) and (pointer:fine){
+  html.mouse .app{grid-template-columns:188px minmax(0,1fr)}html.mouse .rail{padding:12px 8px}html.mouse .rail .menu button{white-space:nowrap}html.mouse .bxkeys{gap:4px 12px}
+  html.mouse .rail .ti,html.mouse .rail .mark,html.mouse .brand .book{display:none}html.mouse .brand{gap:2px;padding-left:8px}html.mouse .brand h1{font-size:1rem;white-space:nowrap}html.mouse .rail .menu button{font-size:.9rem;min-height:29px}
+  html.mouse main{padding:18px 20px 40px}html.mouse .modes small{display:none}html.mouse .seg{row-gap:0}html.mouse .qhead .seg button,html.mouse .modes button{min-height:32px;padding-block:3px}html.mouse .bxnav button{font-size:.84rem;padding:0 1px;flex:1 1 0}
+  html.mouse .wlrows li{grid-template-columns:1.5rem minmax(4.6rem,.9fr) minmax(4.8rem,1fr) minmax(0,1.4fr) auto;gap:8px}html.mouse .wlrows li>*{min-width:0}
+}
+@media (min-width:600px) and (max-height:790px) and (hover:hover) and (pointer:fine){html.mouse .rail{gap:8px;padding-block:10px 6px}html.mouse .rail .menu button{min-height:27px!important;padding-block:0}html.mouse .rail .mhead{margin:6px 8px 1px}}
+@media (min-width:1180px) and (hover:hover) and (pointer:fine){
+  html.mouse:not(.focus) #practice:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 264px;grid-template-rows:auto 1fr;gap:16px 36px;max-width:1120px;align-items:start}
+  html.mouse:not(.focus) #practice>*{grid-column:1/-1}html.mouse:not(.focus) #practice>.sheet{grid-column:1;grid-row:2}
+  html.mouse:not(.focus) #practice>.words{grid-column:2;grid-row:2;position:sticky;top:20px;max-height:calc(100vh - 110px);overflow:auto;border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 22px;scrollbar-width:thin}
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></symbol>
@@ -1672,18 +1708,19 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
       <button id="startRv" data-screen="rv" data-c="red"><span class="ti"><svg class="ico"><use href="#i-review"/></svg></span>Review<span class="due" id="rvDueBtn"></span></button>
       <button id="navWrite" data-screen="practice" data-c="sky"><span class="ti"><svg class="ico"><use href="#i-brush"/></svg></span>Write</button>
       <button id="startSp" data-screen="sp" data-c="tang"><span class="ti"><svg class="ico"><use href="#i-talk"/></svg></span>Speak</button>
-      <p class="mhead">Test yourself</p>
+      <button id="startPg" data-screen="pg" data-c="jade"><span class="ti"><svg class="ico"><use href="#i-passage"/></svg></span>Passage</button>
+      <p class="mhead">Quick tests</p>
       <button id="startQuiz" data-screen="quiz" data-c="jade"><span class="ti"><svg class="ico"><use href="#i-quiz"/></svg></span>Quiz</button>
       <button id="startMc" data-screen="mc" data-c="sun"><span class="ti"><svg class="ico"><use href="#i-cards"/></svg></span>Word cards</button>
       <button id="startTq" data-screen="tq" data-c="grape"><span class="ti"><svg class="ico"><use href="#i-tones"/></svg></span>Tones</button>
       <button id="startWo" data-screen="wo" data-c="tang"><span class="ti"><svg class="ico"><use href="#i-order"/></svg></span>Word order</button>
+      <p class="mhead">Exams</p>
       <button id="startBr" data-screen="bxr" data-c="red"><span class="ti"><svg class="ico"><use href="#i-notes"/></svg></span>Final exam review</button>
       <button id="startBp" data-screen="bxp" data-c="gold"><span class="ti"><svg class="ico"><use href="#i-notes"/></svg></span>Practice final exam</button>
       <button id="startBx" data-screen="bx" data-c="jade"><span class="ti"><svg class="ico"><use href="#i-notes"/></svg></span>Exercises &amp; final exam</button>
       <button id="startEx" data-screen="ex" data-c="red"><span class="ti"><svg class="ico"><use href="#i-test"/></svg></span>Exam practice</button>
       <button id="startSl" data-screen="sl" data-c="tang"><span class="ti"><svg class="ico"><use href="#i-sound"/></svg></span>Speaking &amp; listening</button>
       <button id="startOm" data-screen="om" data-c="red"><span class="ti"><svg class="ico"><use href="#i-talk"/></svg></span>Oral midterm</button>
-      <button id="startPg" data-screen="pg" data-c="jade"><span class="ti"><svg class="ico"><use href="#i-passage"/></svg></span>Passage</button>
       <p class="mhead">Look up</p>
       <button id="startWl" data-screen="wl" data-c="sky"><span class="ti"><svg class="ico"><use href="#i-list"/></svg></span>Word list</button>
       <button id="startPn" data-screen="pn" data-c="grape"><span class="ti"><svg class="ico"><use href="#i-notes"/></svg></span>Pinyin notes</button>
@@ -7503,7 +7540,7 @@ $("fdIn").addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$("fdOut").
 /* ---------- Write: one main button, Check and then Next ---------- */
 function barSync(){const p=!$("checkRowP").hidden&&!checkedP;$("next").textContent=p?"Check":"Next";$("skip").hidden=!p}
 {const go=$("next").onclick;$("skip").onclick=go;
- $("next").onclick=()=>{if(!$("checkRowP").hidden&&!checkedP){checkPractice();barSync();if(checkedP){const r=$("next").getBoundingClientRect(),lim=innerHeight-(innerWidth<=900?96:16);if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:"smooth"})}}else go()}}
+ $("next").onclick=()=>{if(!$("checkRowP").hidden&&!checkedP){checkPractice();barSync();if(checkedP){const r=$("next").getBoundingClientRect(),lim=innerHeight-(getComputedStyle($("tabbar")).display!=="none"?96:16);if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:"smooth"})}}else go()}}
 new MutationObserver(barSync).observe($("checkP"),{attributes:true,attributeFilter:["disabled"]});
 new MutationObserver(barSync).observe($("checkRowP"),{attributes:true,attributeFilter:["hidden"]});
 barSync();
@@ -7543,6 +7580,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="f55282682c";
+window.BD_VERSION="557069378e";
 </script>
 </body></html>
