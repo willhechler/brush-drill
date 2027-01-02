@@ -1626,6 +1626,7 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
 }
 @media (min-width:901px) and (max-height:880px),(min-width:600px) and (max-height:880px) and (hover:hover) and (pointer:fine){.rail{gap:10px}.menu button{min-height:30px!important;padding-top:1px;padding-bottom:1px}.mhead{margin:4px 0 0}}
 @media (min-width:901px) and (max-height:700px),(min-width:600px) and (max-height:700px) and (hover:hover) and (pointer:fine){.menu button{min-height:26px!important}.menu button .ti{height:24px}}
+.mr{font:400 .95rem/1.5 var(--f-ui,inherit);color:var(--muted);margin:6px 0 2px;padding:6px 12px;background:var(--ac-soft);border-radius:8px}.mr b{color:var(--ink);font-weight:600}.mr .zh{color:var(--ink)}.lkpop .mr{margin-top:8px}
 .wdbar .fccount b{color:var(--ac)}.fccount,.fccount b,.meta,.tqscore,.fdL span{font-variant-numeric:normal}
 #practice .words{order:3;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.mark,.due){background:#b5372b;color:#fff}}
@@ -3610,20 +3611,23 @@ function spSense(W){
       case"多":set(/^[大长高远重宽久]/.test(n)?"how":n&&/^(穿|吃|喝|听|说|看|睡|休息|练习|运动|读|写|买)/.test(n)?"more":"many, a lot");break;
       case"花":if(/^(了|钱|时间|很多|多少|不少|几|太多)$/.test(n)||num(b))set("to spend");break;
       case"长":if(n==="得"||n==="大")set("to grow, look","zhǎng");break;
-      case"得":if(x.dpy==="de")set("(how it's done)");break;
-      case"还":if(/^(钱|书|给)/.test(n))set("to return","huán");break;
+      case"得":if(/^(比较|特别|非常|挺|更|最|有点儿|一般|不)$/.test(n)&&/[吃说写睡过跑走做唱跳学玩长来起看听读骑开打喝]$/.test(p))x.dpy="de";if(x.dpy==="de")set("(how it's done)");break;
+      case"还":{// huán, to return something: 还书, 还他, 去还自行车. But 还给她买水果 is hái: also bought
+        const c=W[i+2]||{},d=W[i+3]||{};
+        if(n==="给"?!(c.w&&d.w&&!/^(了|吧|吗)$/.test(d.w)):/^(钱|书|他|她|你|我|他们|她们|你们|我们|您|老师|自行车|车|词典|东西|雨伞|手机|钥匙|衣服|笔|电脑)$/.test(n)&&!(/^(他|她|你|我|他们|她们|你们|我们|您|老师)$/.test(n)&&/^(也|都|不|没|要|想|会|有|在)$/.test(c.w||"")))set("to return","huán");break}
       case"对":if(n&&!/^(了|吗|不|吧|啊|的|呀)$/.test(n)&&!/^(不|很|都|也)$/.test(p))set("to, for");break;
       case"在":if(verb.test(n))set("(doing now)");break;
       case"上":if(num(b)&&!p||/^(个|周|次)$/.test(n))set("last","shàng");else if(/^(大学|小学|中学|高中|初中|班|楼|车)$/.test(n))set("to go to, get on","shàng");break;
       case"下":if(/^(个|周|次)$/.test(n))set("next","xià");else if(/^(了|着|大|雨|雪|车|楼)$/.test(n))set(/^(车|楼)$/.test(n)?"to get off, go down":"to fall (rain, snow)","xià");break;
-      case"过":if(/[去来吃看喝听做学买见玩说写问想住坐儿]$/.test(p))set("(have done)","guo");else set("to spend, celebrate");break;
+      case"过":if(n==="得")set("to pass (time)","guò");else if(/[去来吃看喝听做学买见玩说写问想住坐儿]$/.test(p))set("(have done)","guo");else set("to spend, celebrate");break;
       case"把":if(!num(a)&&!/^(这|那|哪)$/.test(p))set("(marks the object)");break;
       case"着":if(/^(凉|急)$/.test(n))set("to catch, feel","zháo");break;
-      case"只":if(num(a))set("(for animals)","zhī");break;
+      case"只":if(num(a)||/^(这|那|哪)$/.test(p)&&!/^(能|有|是|要|会|想)$/.test(n))set("(for animals)","zhī");break;
       case"点":if(!num(a))set("a bit; to order");break;
       case"路":if(!num(a))set("road");break;
       case"家":if(num(a)&&n&&!/^(人|有)/.test(n))set("(for shops)");break;
       case"日":if(num(a))set("day (of the month)");break;
+      case"看":if(/^(去|来|医院|宿舍|北京)$/.test(p)&&/^(他|她|我|你|他们|她们|你们|我们|您|朋友|病人|玛丽|大卫|爷爷|奶奶|老师)$/.test(n))set("to visit, see");break;
       case"站":if(p==="请"||/^(起来|着|在)$/.test(n))set("to stand");break;
       case"号":if(!num(a))set("number");break;
     }});
@@ -5940,7 +5944,7 @@ function exGlossHtml(q){
   const L=exLines(q);if(!L.length)return "";
   const pairs=q.k==="match";
   return `<div class="exgl"><div class="exglh">Pinyin and English</div>${L.map((s,i)=>{const en=EX_EN[s]||(q.k==="py"?"":"");
-    return `<div class="exgll${pairs&&i%2?" rep":""}${pairs&&i%2===0&&i?" gap":""}">${spGloss(s,q.k==="py"?q.it[1].replace(/-/g," "):"")}${en?`<div class="slen">${exEsc(en)}</div>`:""}</div>`}).join("")}</div>`;
+    return `<div class="exgll${pairs&&i%2?" rep":""}${pairs&&i%2===0&&i?" gap":""}">${spGloss(s,q.k==="py"?q.it[1].replace(/-/g," "):"")}${en?`<div class="slen">${exEsc(en)}</div>`:""}${mrHtml(s)}</div>`}).join("")}</div>`;
 }
 function exScore(q,got,label){
   const max=exPoints(q);exPts+=got;exMax+=max;if(got<max)exMiss.push(q);
@@ -6447,7 +6451,7 @@ function slUtter(text,alt,cb){
   setTimeout(go,1500+[...text].length*420);
 }
 const slHearBtn=(lab="Play again")=>`<div class="nav slplay"><button class="btn quiet" id="slHear"><svg class="ico"><use href="#i-sound"/></svg>${lab}</button></div>`;
-const slTxt=(zh,en)=>`<div class="sltx">${spGloss(zh,"")}${en?`<div class="slen">${exEsc(en)}</div>`:""}</div>`;
+const slTxt=(zh,en)=>`<div class="sltx">${spGloss(zh,"")}${en?`<div class="slen">${exEsc(en)}</div>`:""}${mrHtml(zh)}</div>`;
 // tap one of four choices; reveal what was said afterwards
 function slChoice(q,opts,right,reveal,fmt){
   const b=$("slOpts"),order=shuffled(opts.map((_,i)=>i));let done=false;
@@ -6701,11 +6705,22 @@ function bxFlow(q){
   const slot=i=>{const d=bxDn(q,i),v=q.v[i],ok=d&&bxRight(q,i),w=v!==undefined&&v!==null?q.bank[v]:"";
     return `<button class="bxslot fl${q.sel===i&&!d?" sel":""}${d?ok?" ok":" no":""}" data-act="slot" data-i="${i}" aria-label="Blank ${i+1}">${w||`<small>${i+1}</small>`}</button>${d&&!ok?`<b class="bxfa">${q.rows[i].a}</b>`:""}`};
   const k=q.last,can=k!==undefined&&k!==null&&bxFilled(q,k)&&!bxDn(q,k);
-  return `<div class="bxtext zh bxflow">${q.flow.map(p=>`<p>${exEsc(p).replace(/\{(\d+)\}/g,(_,i)=>slot(+i))}</p>`).join("")}</div>${q.done?`<details class="bxgl"><summary>Pinyin and English</summary>${q.full.split("\n").map(x=>spGloss(x,"")).join("")}<div class="slen">${exEsc(q.en).replace(/\n/g,"<br>")}</div></details>`:`<div class="bxck"><button class="btn" data-act="one" data-i="${can?k:-1}"${can?"":" disabled"}>${can?`Check blank ${k+1}`:"Check this blank"}</button>${bxHp()?rvFh(q):""}</div>${bxHp()?rvFl(q):""}`}`}
+  return `<div class="bxtext zh bxflow">${q.flow.map(p=>`<p>${exEsc(p).replace(/\{(\d+)\}/g,(_,i)=>slot(+i))}</p>`).join("")}</div>${q.done?`<details class="bxgl"><summary>Pinyin and English</summary>${q.full.split("\n").map(x=>spGloss(x,"")).join("")}<div class="slen">${exEsc(q.en).replace(/\n/g,"<br>")}</div>${mrHtml(q.full.replace(/\n/g,""))}</details>`:`<div class="bxck"><button class="btn" data-act="one" data-i="${can?k:-1}"${can?"":" disabled"}>${can?`Check blank ${k+1}`:"Check this blank"}</button>${bxHp()?rvFh(q):""}</div>${bxHp()?rvFl(q):""}`}`}
+// characters a beginner meets with more than one reading: [pinyin, meaning, example]
+const MR={"还":[["hái","still, also","还没来"],["huán","to return something","还书"]],"得":[["de","links a verb to how it's done; also in 觉得","说得很好"],["děi","must, have to","我得走了"]],"觉":[["jué","to feel, think","觉得"],["jiào","a sleep","睡觉"]],"长":[["cháng","long","很长"],["zhǎng","to grow, to look","长大"]],"只":[["zhǐ","only","只有"],["zhī","counts animals","一只狗"]],"着":[["zhe","shows something is ongoing","下着雨"],["zháo","to catch, to feel","着急"]],"行":[["xíng","OK; to go","不行, 自行车"],["háng","a row; a business","银行"]],"乐":[["lè","happy","快乐"],["yuè","music","音乐"]],"教":[["jiāo","to teach","教汉语"],["jiào","teaching (in longer words)","教室"]],"便":[["biàn","convenient","方便"],["pián","only in 便宜, cheap","便宜"]],"重":[["zhòng","heavy; important","重要"],["chóng","again","重新"]],"数":[["shǔ","to count","数一数"],["shù","number","数学"]],"发":[["fā","to send, to have","发烧"],["fà","hair","头发"]],"空":[["kòng","free time","有空"],["kōng","air; empty","空调"]],"差":[["chà","to lack; not good","差一刻"],["chāi","a work trip","出差"]],"种":[["zhǒng","kind, type","一种"],["zhòng","to plant","种花"]],"背":[["bèi","to memorize; the back","背生词"],["bēi","to carry on your back","背书包"]],"干":[["gān","dry; clean","干净"],["gàn","to do","干什么"]],"假":[["jià","time off","请假"],["jiǎ","fake","假的"]],"为":[["wèi","for, because","因为, 为什么"],["wéi","to be, to act as","认为"]],
+"好":[["hǎo","good","很好"],["hào","to be fond of","爱好"]],"了":[["le","finished or changed","来了"],["liǎo","to understand, to finish","了解"]],"都":[["dōu","all","都是"],["dū","capital city","首都"]],"大":[["dà","big, old","很大"],["dài","only in 大夫, doctor","大夫"]],"地":[["dì","ground, place","地方"],["de","turns a word into “-ly”","慢慢地"]]};
+// these turn up in nearly every sentence, so they are only explained when they take the unusual reading
+const MR_RARE="好了都大地";
+const mrSyl=py=>{const out=[];let m;const re=/[^aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s']*[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+(?:ng|n(?![aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])|r(?![aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]))?/gi;while((m=re.exec(String(py).split(/ \/ |\|/)[0])))out.push(m[0].toLowerCase());return out};
+// [character, reading used here, note] for each one in this text
+function mrFind(zh){const o=[],seen=new Set();spWords(zh).forEach(x=>{if(!x.w)return;const sy=mrSyl(x.dpy||"");[...x.w].forEach((c,i)=>{const R=MR[c];if(!R||!sy[i])return;const k=R.findIndex(r=>sy[i]===r[0]||sy[i]===r[0]+"r"&&!/r$/.test(r[0]));if(k<0||seen.has(c+k)||!k&&MR_RARE.includes(c))return;seen.add(c+k);
+  const ot=R[1-k];o.push([c,R[k][0],`<div class="mr"><b class="zh">${c}</b> is <b>${R[k][0]}</b> here${x.w.length>1?` (<span class="zh">${x.w}</span>)`:""}: ${R[k][1]}. It can also be <b>${ot[0]}</b>: ${ot[1]} (<span class="zh">${ot[2]}</span>).</div>`])})});return o}
+const mrHtml=(zh,only,not)=>mrFind(zh).filter(x=>(!only||only.includes(x[0]))&&!(not&&not.includes(x[0]))).map(x=>x[2]).join("");
 function bxHints(q,i){const r=q.rows[i],o=[],pz=w=>{const x=spWords(w);return x.map(y=>y.dpy||y.w||"").join(" ")},mean=w=>{const fix={"就":"then; or sooner than expected","才":"not until, later than expected","可":"can, may","有点儿":"a bit (before an adjective: 有点儿冷)","一点儿":"a bit (after an adjective: 快一点儿, or before a noun: 一点儿水)","的":"links a description to a noun","还":"still; or to return something"}[w];if(fix)return fix;if(/^\(/.test(SP_GL[w]||""))return SP_GL[w];const t=bxWords(1,20).find(x=>x[0]===w),x=spWords(w);return t?t[2].split(/[;(]/)[0].trim()||t[2]:x.length===1?x[0].en:x.map(y=>y.en||"").join(" ")};
+  const inS=()=>{if(q.k!=="fill"||q.w)return null;const k=r.z.indexOf("__"),s=segAt(bxFull(q,r).replace(/\s/g,""),k);if(s.w===r.a)return s.x;const y=mrSyl(s.x.dpy||""),c=r.a;if(c.length!==1||y.length!==s.w.length)return null;const d=y[k-s.s],m=(MR[c]||[]).find(z=>z[0]===d);return m?{dpy:d,en:m[1]}:{dpy:d,en:mean(c)}},ctx=inS(),snd=()=>ctx&&ctx.dpy||pz(r.a),mng=()=>ctx&&/^(还|只|得|花|长|过)$/.test(r.a)?ctx.en:mean(r.a);
   const txt=s=>`<div class="bxht">${s}</div>`,E=exEsc;
   if(q.k==="fill"&&q.w){const mw=q.t==="量词填空",en=r.en.split(" / ");o.push(txt(mw?`${E(r.z.replace(/一（__）/,""))} means ${E(r.en)}.`:`${E(r.z.split("——")[0])} means “${E(en[0])}”.`),txt(mw?`The measure word means “${E(r.a==="块"&&!/钱/.test(r.z)?"piece":mean(r.a))}”.`:`Look for the word that means “${E(en[1]||"")}”.`),txt(`It sounds like <b>${E(pz(r.a))}</b>.`))}
-  else if(q.k==="fill"){if(r.en)o.push(txt(E(r.en)));o.push(txt(`The missing word means “${E(mean(r.a))}”.`),txt(`It sounds like <b>${E(pz(r.a))}</b>.`))}
+  else if(q.k==="fill"){if(r.en)o.push(txt(E(r.en)));o.push(txt(`The missing word means “${E(mng())}”.`),txt(`It sounds like <b>${E(snd())}</b>.`))}
   else if(q.k==="match")o.push(txt(E(r.qe)),txt(`The reply means “${E(r.ae)}”`));
   else if(q.k==="place"){const no=shuffled("ABCD".split("").filter(c=>c!==r.a&&r.z.includes(c))).slice(0,2).sort();o.push(txt(E(r.en)),txt(`${r.w} means “${E(mean(r.w))}”.`),txt(`It isn't ${no[0]} or ${no[1]}.`))}
   else if(q.k==="tiles"){if(!r.h&&!q.o)o.push(txt(E(r.en)));const w=r.a.split(" ").filter(x=>!/^[，。？！]$/.test(x));for(let n=1;n<w.length;n++)o.push(txt(`${n===1?"It starts with":"So far:"} <span class="zh">${E(w.slice(0,n).join(" "))}</span>`))}
@@ -6785,7 +6800,8 @@ function bxRow(q,i,ex){
     if(d&&!ok)fix=bxj(r.a)}
   const full=d&&q.k!=="pin"?bxFull(q,r):"";
   const gloss=d&&full?`<details class="bxgl"${ok?"":" open"}><summary>Pinyin and English</summary>${q.k==="match"?spGloss(r.q,"")+spGloss(r.a,""):bxGloss(full,q.k==="fill"?r.a:"",r.l)}<div class="slen">${exEsc(q.k==="match"?r.qe+" "+r.ae:r.en||"")}</div></details>`:d&&q.k==="pin"?`<small class="bxen">${exEsc(r.en)}</small>`:"";
-  return `<li data-row="${i}" class="bxrow k-${q.k}${q.w?" short":""}${cls}">${num}<div class="bxq zh">${h}${fix?`<div class="bxfix">${"Answer: "}${exEsc(fix)}</div>`:""}${gloss}${bxHs(q,i)}</div>${d?`<span class="bxmk">${ok?"✓":"✕"}</span>`:`<span class="bxside"><button class="bxone" data-act="one" data-i="${i}" aria-label="Check question ${i+1}"${bxFilled(q,i)?"":" disabled"}>Check</button>${bxHb(q,i)}</span>`}</li>`;
+  const mt=!d?"":q.k==="match"?r.q+r.a:q.k==="pin"?r.w:full,mk=q.k==="fill"?r.a:q.k==="place"||q.k==="pin"?r.w:q.k==="pk"?(r.z.match(/\[(.+?)\]/)||[0,r.lb[r.a-1]])[1]:"",mo=mt&&mk?mrHtml(mt,mk):"",mi=mt?mrHtml(mt,"",mk):"";
+  return `<li data-row="${i}" class="bxrow k-${q.k}${q.w?" short":""}${cls}">${num}<div class="bxq zh">${h}${fix?`<div class="bxfix">${"Answer: "}${exEsc(fix)}</div>`:""}${mo}${mi&&gloss.includes("</details>")?gloss.replace("</details>",mi+"</details>"):gloss}${bxHs(q,i)}</div>${d?`<span class="bxmk">${ok?"✓":"✕"}</span>`:`<span class="bxside"><button class="bxone" data-act="one" data-i="${i}" aria-label="Check question ${i+1}"${bxFilled(q,i)?"":" disabled"}>Check</button>${bxHb(q,i)}</span>`}</li>`;
 }
 function bxBlock(q,bi,ex){
   const got=bxGot(q),chk=bxChk(q),used=q.bank?bxUsed(q):[];
@@ -6973,12 +6989,21 @@ function lkHit(x,y,el){
   }
   return null;
 }
+function lkSent(h){const el=h.node.parentElement;if(!el)return null;const box=el.closest(".spws");
+  if(box&&el.closest(".h,.spp")){let t="",o=-1;for(const c of box.children){const n=c.querySelector(".h")||c;if(n.contains(h.node))o=t.length+h.o;t+=n.textContent}return o<0?null:{t,o}}
+  const sl=el.closest("#bxBody .bxslot,#bxBody .bxfa,#bxBody .bxgap");if(sl&&bxOn){const q=bxCur().b[+sl.closest("[data-b]").dataset.b],row=sl.closest("[data-row]"),b=sl.matches(".bxfa")?sl.previousElementSibling:sl,i=row?+row.dataset.row:+b.dataset.i,r=q&&q.rows[i];
+    if(r&&r.z&&r.z.includes("__")&&bxDn(q,i)&&(q.k==="pk"?r.lb[r.a-1]:r.a)===h.node.data)return{t:bxFull(q,r),o:r.z.indexOf("__")+h.o}}
+  return {t:h.node.data,o:h.o}}
+// how the word is read there: {dpy,en,t}
+function lkRead(h,w){const c=lkSent(h)||{t:h.node.data,o:h.o},a=segAt(c.t,c.o);if(a.w===w)return{dpy:a.x.dpy,en:a.x.en,t:c.t};
+  if([...w].length===1&&MR[w]){const y=mrSyl(a.x.dpy||""),d=y.length===a.w.length&&y[c.o-a.s],m=d&&MR[w].find(z=>z[0]===d);if(m)return{dpy:d,en:m[1],t:c.t}}
+  const x=segAt(h.node.data,h.o).x;return{dpy:x.dpy,en:x.en,t:c.t}}
 function lkShowAt(h){
   lkClose();
   const t=h.node.data,{w,s:st}=segAt(t,h.o);
   const rg=document.createRange();rg.setStart(h.node,st);rg.setEnd(h.node,Math.min(t.length,st+w.length));const r=rg.getBoundingClientRect();
   const mk=document.createElement("div");mk.className="lkmark";mk.style.cssText=`left:${r.left-2}px;top:${r.top-2}px;width:${r.width+4}px;height:${r.height+4}px`;document.body.appendChild(mk);
-  const p=document.createElement("div");p.id="lkPop";p.className="pglook lkpop";p.setAttribute("role","dialog");p.innerHTML=lkCardHtml(w);
+  const p=document.createElement("div");p.id="lkPop";p.className="pglook lkpop";p.setAttribute("role","dialog");p.innerHTML=lkCardHtml(w);{const x=lkRead(h,w),py=p.querySelector(".hd .py"),en=p.querySelector(".en"),two=mrFind(x.t).filter(z=>w.includes(z[0]));if([...w].length===1&&MR[w]&&x.dpy){if(py)py.textContent=x.dpy;if(en&&x.en)en.textContent=(MR[w].find(z=>z[0]===x.dpy)||[0,x.en])[1]}if(two.length)p.insertAdjacentHTML("beforeend",two.filter((z,i)=>two.findIndex(y=>y[0]===z[0])===i).map(z=>z[2]).join(""))}
   p.querySelector(".say").onclick=e=>{e.stopPropagation();speak(w)};
   p.addEventListener("click",e=>e.stopPropagation());
   document.body.appendChild(p);
@@ -7026,8 +7051,8 @@ function lkTipOff(){clearTimeout(lkTipT);lkTipK="";const a=$("lkTip");if(a)a.rem
 const lkHover=el=>{if(!el||!el.closest||el.closest(".lkpop,#lkTip,.pcTop"))return false;if(el.closest("#pgText"))return !!el.closest(".c");
   if(!el.closest(LK_ZONES))return false;if(el.closest(".tqchar")&&exOn&&exQ[exI]&&exQ[exI].k==="py"&&!$("exCheck").hidden)return false;
   return !(el.closest(".k-pk u")&&!el.closest(".bxrow").matches(".ok,.no"))}; // those ask for the sound of the underlined character
-function lkTipShow(text,pos,rect,mark){const a=segAt(text,pos),L=lkIndex().get(a.w)||lkExtra(a.w);lkTipOff();if(!L&&!a.x.en)return;
-  const d=document.createElement("div");d.id="lkTip";d.innerHTML=`<b class="zh">${a.w}</b><span class="p">${exEsc(a.x.dpy||(L?L.py:""))}</span><span class="e">${exEsc(a.x.en&&a.x.en!==(L&&pgShort(L.en))&&/^\(|^to spend|^how$/.test(a.x.en)?a.x.en:(L?L.en:a.x.en).split(";").slice(0,2).join(";"))}</span>`;
+function lkTipShow(text,pos,rect,mark,rd){const a=segAt(text,pos),L=lkIndex().get(a.w)||lkExtra(a.w);lkTipOff();if(!L&&!a.x.en)return;if(rd&&rd.dpy){const two=MR[a.w]&&MR[a.w].find(z=>z[0]===rd.dpy);a.x={...a.x,dpy:rd.dpy,en:two?two[1]:rd.en||a.x.en,two:!!two}}
+  const d=document.createElement("div");d.id="lkTip";d.innerHTML=`<b class="zh">${a.w}</b><span class="p">${exEsc(a.x.dpy||(L?L.py:""))}</span><span class="e">${exEsc(a.x.two?a.x.en:a.x.en&&a.x.en!==(L&&pgShort(L.en))&&/^\(|^to spend|^how$/.test(a.x.en)?a.x.en:(L?L.en:a.x.en).split(";").slice(0,2).join(";"))}</span>`;
   document.body.appendChild(d);const r=mark?mark(a):rect,w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+"px";d.style.top=(r.top-h-8>4?r.top-h-8:r.bottom+8)+"px";
   const m=document.createElement("div");m.id="lkTipM";m.style.cssText=`left:${r.left}px;top:${r.bottom-1}px;width:${r.width}px`;document.body.appendChild(m)}
 document.addEventListener("pointermove",e=>{
@@ -7038,7 +7063,7 @@ document.addEventListener("pointermove",e=>{
   let text=h.node.data,pos=h.o,mark=a=>{const rg=document.createRange();rg.setStart(h.node,a.s);rg.setEnd(h.node,Math.min(h.node.data.length,a.s+a.w.length));return rg.getBoundingClientRect()};
   const c=el.closest("#pgText .c");if(c){const sib=[...document.querySelectorAll(`#pgText .c[data-t="${c.dataset.t}"]`)],k=sib.indexOf(c);let a=k,b=k;while(a>0&&+sib[a-1].dataset.k===+sib[a].dataset.k-1)a--;while(b<sib.length-1&&+sib[b+1].dataset.k===+sib[b].dataset.k+1)b++;
     const run=sib.slice(a,b+1);text=run.map(z=>z.textContent).join("");pos=k-a;mark=q=>{const f=run[q.s].getBoundingClientRect(),l=run[q.s+q.w.length-1].getBoundingClientRect();return f.top===l.top?new DOMRect(f.left,f.top,l.right-f.left,f.height):c.getBoundingClientRect()}}
-  const a=segAt(text,pos),r=mark(a),key=a.w+Math.round(r.left)+"|"+Math.round(r.top+scrollY);if(key===lkTipK)return;const quick=!!$("lkTip");lkTipOff();lkTipK=key;lkTipT=setTimeout(()=>{if(el.isConnected){lkTipShow(text,pos,r,mark);lkTipK=key}},quick?60:280);
+  const a=segAt(text,pos),r=mark(a),key=a.w+Math.round(r.left)+"|"+Math.round(r.top+scrollY);if(key===lkTipK)return;const quick=!!$("lkTip");lkTipOff();lkTipK=key;lkTipT=setTimeout(()=>{if(el.isConnected){lkTipShow(text,pos,r,mark,c?null:lkRead(h,a.w));lkTipK=key}},quick?60:280);
 },{passive:true});
 document.addEventListener("pointerdown",lkTipOff,true);document.addEventListener("keydown",e=>{lkTipOff();if(e.key==="Escape"){lkClose();if(!pgCardEl().hidden)pgCardClose()}});document.documentElement.addEventListener("mouseleave",lkTipOff);window.addEventListener("scroll",lkTipOff,{passive:true});
 document.addEventListener("contextmenu",e=>{if(!lkMouse()||!lkHover(e.target)||e.target.closest("#pgText"))return;const h=lkHit(e.clientX,e.clientY,e.target);if(!h)return;e.preventDefault();lkTipOff();if(lkDown){clearTimeout(lkDown.t);lkDown=null}lkShowAt(h)},true);
@@ -7580,6 +7605,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="557069378e";
+window.BD_VERSION="5e1188a73a";
 </script>
 </body></html>
