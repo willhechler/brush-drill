@@ -1687,7 +1687,7 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
  #bx .sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding-top:0}#bx .sheet>*{grid-column:1/-1}#bx .sheet>.opts:not([open]){grid-column:1;border:0}#bx .opts>summary{padding-block:4px;min-height:40px;justify-content:flex-start}#bx .opts .sum{flex:0 1 auto}#bx .sheet>.opts:not([open])+.tqtop{grid-column:2;justify-content:flex-end}#bx .bxb:first-child{padding-top:10px}}
 /* one question at a time */
 .bxstep{display:none}#bx.one .bxstep{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:0;z-index:5;background:var(--page);border-top:1px solid var(--line);padding:12px 0;margin-top:8px}#bxPos{color:var(--muted);white-space:nowrap}#bx.one .bxstep .btn{min-width:104px;min-height:46px}
-#bx.one .bxb:not(.cur),#bx.one .bxb.cur .bxl>.bxrow:not(.at),#bx.one .bxck:has([data-act="check"]){display:none}#bx.one .bxb{border:0;padding:8px 0 12px;min-height:min(46vh,420px)}#bx.one .bxl.cols{display:block}
+#bx.one .bxb:not(.cur),#bx.one .bxb.cur .bxl>.bxrow:not(.at){display:none}#bx.one .bxck.all{justify-content:flex-start;padding-top:6px}#bx.one .bxck.all .btn{background:none;border:1px solid var(--edge);color:var(--ac)}#bx.one .bxb{border:0;padding:8px 0 12px;min-height:min(46vh,420px)}#bx.one .bxl.cols{display:block}
 #bx.one .bxrow.at{background:none!important;border:0;padding:16px 0;margin:0;flex-wrap:wrap}#bx.one .bxrow.at .bxn{display:none}#bx.one .bxrow.at{position:relative}#bx.one .bxrow.at:is(.ok,.no) .bxq{padding-right:38px}#bx.one .bxrow.at .bxmk{position:absolute;right:0;top:18px}#bx.one .bxrow.at .bxq{flex:1 1 320px;font-size:1.75rem}#bx.one .bxbank button,#bx.one .bxtiles button,#bx.one .bxtf button{font-size:1.35rem;min-height:50px}
 #bx.one .bxside .bxone{min-height:46px;padding:0 20px}
 @media (max-width:600px){#bx .bxq{font-size:1.32rem}.bxpick select{max-width:52%}#bxNewBtn{flex:0 0 auto!important}.bxpick .bxview{margin:0;width:100%}.bxpick .bxview button{flex:1}#bxScore{font-size:.92rem}#bx.one .bxrow.at .bxq{flex-basis:100%;font-size:1.5rem}#bx.one .bxside{flex-direction:row-reverse;width:100%;justify-content:flex-start}#bx:not(.one) .bxside .bxone{padding:0 9px;font-size:.9rem}}
@@ -6895,7 +6895,7 @@ function bxBlock(q,bi,ex){
   return `<div class="bxh"><h3><span class="bxno">${bi+1}</span>${bxName(q)}<small class="zh">${q.t}</small></h3>${chk?`<span class="bxsc">${got} / ${chk}${q.done?"":" so far"}</span>`:""}</div><p class="bxp">${q.e}</p>${q.k==="match"?"":bank}
     ${q.text?`<div class="bxtext zh">${exEsc(q.text).replace(/\n/g,"<br>")}</div>${q.done?`<details class="bxgl"><summary>Translation</summary><div class="slen">${exEsc(q.en).replace(/\n/g,"<br>")}</div></details>`:""}`:""}
     ${q.flow?bxFlow(q):`<ol class="bxl${q.w?" cols":""}${q.k==="pin"?" cols":""}">${q.rows.map((_,i)=>bxRow(q,i,ex)).join("")}</ol>`}${q.k==="match"?bank:""}
-    ${ex||q.done?"":`<div class="bxck"><button class="btn primary" data-act="check">${chk?"Check the rest of":"Check all of"} part ${bi+1}</button></div>`}`;
+    ${q.done?"":`<div class="bxck all"><button class="btn primary" data-act="check">${chk?"Check the rest of":"Check all of"} part ${bi+1}</button></div>`}`;
 }
 function bxDrawBlock(bi){const s=bxCur(),q=s.b[bi],el=$("bxBody").querySelector(`[data-b="${bi}"]`);el.innerHTML=bxBlock(q,bi,bxEx()&&!s.label);
   bxAtMark();bxFoot()}
@@ -7027,7 +7027,7 @@ Return JSON only:
 }
 $("bxBody").addEventListener("click",e=>{
   const t=e.target.closest("[data-act]");if(!t||!bxOn)return;const bi=+t.closest("[data-b]").dataset.b,s=bxCur(),q=s.b[bi],i=+t.dataset.i,a=t.dataset.act;
-  if(a==="check"){const left=q.rows.filter((_,j)=>!bxFilled(q,j)).length;if(left&&bxWarn!==bi+1){bxWarn=bi+1;toast(`${left} still blank. Tap again to check anyway.`);return}bxWarn=0;bxMark(q);bxDoneAll();bxSave();bxDrawBlock(bi);return}
+  if(a==="check"){const left=q.rows.filter((_,j)=>!bxFilled(q,j)).length;if(left&&bxWarn!==bi+1){bxWarn=bi+1;toast(`${left} still blank. Tap again to check anyway.`);return}bxWarn=0;bxMark(q);bxDoneAll();bxSave();bxDrawBlock(bi);if(s.end)bxRender();return}
   if(a==="hint"){if(!bxHp()||bxDn(q,i)||i<0)return;q.h=q.h||{};q.h[i]=(q.h[i]||0)+1;bxSave();bxDrawBlock(bi);return}
   if(a==="one"){if(bxDn(q,i)||!bxFilled(q,i))return;bxMark(q,i);bxWarn=0;bxDoneAll();bxSave();bxDrawBlock(bi);if(s.end)bxRender();return}
   if(q.done||a==="pin"||a==="typ"||t.dataset.i!==undefined&&bxDn(q,i))return;
@@ -7697,6 +7697,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="cb4695f569";
+window.BD_VERSION="4824c1ee28";
 </script>
 </body></html>
