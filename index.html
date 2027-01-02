@@ -1617,7 +1617,7 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
   html.mouse .bxside{flex-direction:row;gap:10px;align-items:center}html.mouse .bxside .bxone{min-height:36px;padding:0 8px;border-radius:6px}html.mouse .bxone:hover:not(:disabled){background:var(--ac-soft)}html.mouse .bxside .bxone:nth-child(2){order:-1;color:var(--muted)}html.mouse .bxside .bxone:nth-child(2):hover{color:var(--ac)}
   html.mouse .bxrow{padding:9px 10px;margin:0 -10px;border-radius:8px}html.mouse .bxrow.at{background:var(--well)}html.mouse .bxslot.fl.at{outline:2px solid var(--ac);outline-offset:1px}
   html.mouse .bxb{padding:20px 0 18px;scroll-margin-top:58px}
-  html.mouse .bxbank:not(.col) button,html.mouse .bxrow.at .bxtiles button{position:relative;padding-left:24px}
+  html.mouse .bxbank:not(.col) button,html.mouse .bxtiles button{position:relative;padding-left:24px}
   html.mouse .bxbank:not(.col),html.mouse .bxtiles{counter-reset:k}html.mouse .bxbank:not(.col) button,html.mouse .bxtiles button{counter-increment:k}
   html.mouse .bxbank:not(.col) button:nth-child(-n+9)::before,html.mouse .bxrow.at .bxtiles button:nth-child(-n+9)::before{content:counter(k);position:absolute;left:8px;top:6px;font:500 .7rem/1 var(--f-ui,inherit);color:var(--muted)}
   html.mouse .bxbank button:hover:not(:disabled),html.mouse .bxtiles button:hover:not(:disabled),html.mouse .bxtf button:hover:not([aria-pressed="true"]),html.mouse .bxlet:hover:not(.on){border-color:var(--ac);color:var(--ac)}html.mouse .bxslot:hover{background:var(--ac-soft)}
@@ -1667,6 +1667,32 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
   html.mouse:not(.focus) #practice>*{grid-column:1/-1}html.mouse:not(.focus) #practice>.sheet{grid-column:1;grid-row:2}
   html.mouse:not(.focus) #practice>.words{grid-column:2;grid-row:2;position:sticky;top:20px;max-height:calc(100vh - 110px);overflow:auto;border:0;border-left:1px solid var(--line);margin:0;padding:0 0 0 22px;scrollbar-width:thin}
 }
+/* ---------- easier to read ---------- */
+#bx .bxq{font-size:1.45rem;line-height:1.85}#bx .bxcue{font-size:1rem}
+.bxh h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1.3rem}.bxh h3 small{font-size:1rem;font-weight:400;color:var(--muted)}.bxno{color:var(--ac);min-width:.9em}
+.bxp{font-size:1rem}.bxsc{white-space:nowrap}
+.bxrow .bxfix{font-size:1.3rem;margin-top:2px}.bxen2{font:400 1.08rem/1.5 var(--f-ui,inherit);color:var(--ink);margin:4px 0 2px}
+#bx .bxgl{margin-top:6px}#bx .bxgl summary{font-size:.95rem;min-height:30px}
+:is(.bxgl,.exgll,.sltx) .spws{gap:10px 6px;margin-top:4px}:is(.bxgl,.exgll,.sltx) .spw{padding:2px 5px;min-width:2.4em}:is(.bxgl,.exgll,.sltx) .spw .h{font-size:1.5rem}:is(.bxgl,.exgll,.sltx) .spw .p{font-size:1rem;margin-top:2px}:is(.bxgl,.exgll,.sltx) .spw .e{font-size:.9rem;line-height:1.25;color:var(--ink);max-width:8em}:is(.bxgl,.exgll,.sltx) .spp{margin-left:-8px}
+.mr{font-size:1rem;padding:8px 12px;margin-top:8px}.bxhs{font-size:1.05rem}
+.bxside .bxone{min-height:38px;padding:0 14px;border:1px solid var(--edge);border-radius:8px;font-weight:600}.bxside .bxone:disabled{opacity:.45;color:var(--muted);border-color:var(--line)}
+.bxside .bxone[data-act="one"]:not(:disabled){background:var(--ac);border-color:var(--ac);color:var(--on-ac)}html.mouse .bxside .bxone[data-act="one"]:hover:not(:disabled){background:var(--ac);filter:brightness(1.12)}.bxside{gap:8px}
+.bxrow.ok>.bxn,.bxrow.ok .bxmk{color:var(--jade-d)}.bxrow.no>.bxn,.bxrow.no .bxmk{color:var(--red-d)}.bxmk{font-size:1.4rem}
+.bxnav button{font-family:var(--f-ui,inherit)!important;font-variant-numeric:tabular-nums}.bxnav .here{background:var(--ac-soft);color:var(--ac);font-weight:600}
+#bx .tqtop{flex-wrap:wrap;justify-content:flex-start;gap:4px 18px}#bxScore{font-size:1rem;color:var(--ink)}.bxlink{border:0;background:none;color:var(--ac);font:600 .95rem/1.3 var(--f-ui,inherit);min-height:36px;padding:0}
+.bxpick .bxview{margin-left:auto;flex:none}#bx .optbody .wlhint{margin:0;text-align:left;font-size:1rem;color:var(--ink)}#bxMeta{margin-left:auto}
+#bxOpts .chg{display:none}#bxOpts .sum{color:var(--ac);font-weight:600;overflow:visible;text-overflow:clip}#bxOpts>summary .ico{color:var(--ac)}
+#bx .bar{display:none}.bxpick select{flex:0 1 auto;min-width:0}
+@media (max-width:900px){.bxpick{gap:8px 10px;margin:0}.bxpick select{max-width:190px}
+ #bx .sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding-top:0}#bx .sheet>*{grid-column:1/-1}#bx .sheet>.opts:not([open]){grid-column:1;border:0}#bx .opts>summary{padding-block:4px;min-height:40px;justify-content:flex-start}#bx .opts .sum{flex:0 1 auto}#bx .sheet>.opts:not([open])+.tqtop{grid-column:2;justify-content:flex-end}#bx .bxb:first-child{padding-top:10px}}
+/* one question at a time */
+.bxstep{display:none}#bx.one .bxstep{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:0;z-index:5;background:var(--page);border-top:1px solid var(--line);padding:12px 0;margin-top:8px}#bxPos{color:var(--muted);white-space:nowrap}#bx.one .bxstep .btn{min-width:104px;min-height:46px}
+#bx.one .bxb:not(.cur),#bx.one .bxb.cur .bxl>.bxrow:not(.at),#bx.one .bxck:has([data-act="check"]){display:none}#bx.one .bxb{border:0;padding:8px 0 12px;min-height:min(46vh,420px)}#bx.one .bxl.cols{display:block}
+#bx.one .bxrow.at{background:none!important;border:0;padding:16px 0;margin:0;flex-wrap:wrap}#bx.one .bxrow.at .bxn{display:none}#bx.one .bxrow.at{position:relative}#bx.one .bxrow.at:is(.ok,.no) .bxq{padding-right:38px}#bx.one .bxrow.at .bxmk{position:absolute;right:0;top:18px}#bx.one .bxrow.at .bxq{flex:1 1 320px;font-size:1.75rem}#bx.one .bxbank button,#bx.one .bxtiles button,#bx.one .bxtf button{font-size:1.35rem;min-height:50px}
+#bx.one .bxside .bxone{min-height:46px;padding:0 20px}
+@media (max-width:600px){#bx .bxq{font-size:1.32rem}.bxpick select{max-width:52%}#bxNewBtn{flex:0 0 auto!important}.bxpick .bxview{margin:0;width:100%}.bxpick .bxview button{flex:1}#bxScore{font-size:.92rem}#bx.one .bxrow.at .bxq{flex-basis:100%;font-size:1.5rem}#bx.one .bxside{flex-direction:row-reverse;width:100%;justify-content:flex-start}#bx:not(.one) .bxside .bxone{padding:0 9px;font-size:.9rem}}
+@media (max-width:599px),(max-width:900px) and (hover:none),(max-width:900px) and (pointer:coarse){#bx.one .bxstep{bottom:calc(68px + env(safe-area-inset-bottom,0px));margin-bottom:8px}}
+#bx.one #bxSubmit{background:none;border-color:transparent;color:var(--muted);font-weight:500}#bx.one #bxSubmit:hover{color:var(--ac)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></symbol>
@@ -2194,23 +2220,25 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
         <select id="bxPs" aria-label="What to practice"><option value="t-full">Teacher's review, full</option><option value="t-short">Teacher's review, short</option><option value="t-slides">Teacher's slides, all questions</option><option value="b-full">Textbook 11–20, full</option><option value="b-short">Textbook 11–20, short</option></select>
         <select id="bxRl" aria-label="Which review test"><option value="full">Full test</option><option value="short">Short test</option><option value="slides">Teacher's slides, all questions</option></select>
         <select id="bxLen" aria-label="Exam length"><option value="full">Full exam</option><option value="short">Short exam</option></select>
-        <button class="btn primary" id="bxNewBtn">New version</button><button class="btn" id="bxAi" hidden>Write new questions with Claude</button><button class="btn" id="bxMissBtn" hidden></button></div>
+        <button class="btn primary" id="bxNewBtn">New version</button><div class="seg bxview" role="group" aria-label="How to show the questions" id="bxView"><button data-v="0">Whole page</button><button data-v="1">One at a time</button></div></div>
       <div class="bar"><i id="bxBar" style="width:0"></i></div>
       <div class="sheet">
         <details class="opts" id="bxOpts"><summary><svg class="ico"><use href="#i-set"/></svg><span class="sum" id="bxOptSum"></span><span class="chg"></span></summary><div class="optbody">
+        <p class="wlhint" id="bxHint">Stuck on a character? Tap it to see what it means. On buttons, press and hold.</p>
+        <p class="bxkeys" id="bxKeys"><span><kbd>1</kbd>–<kbd>9</kbd> choose</span><span><kbd>Enter</kbd> check, then next</span><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>⌫</kbd> undo</span><span id="bxKeyH"><kbd>H</kbd> hint</span></p>
           <div class="rvopts" id="bxPinRow"><span class="lab">Pinyin questions</span><button class="switch" id="bxPin" aria-label="Pinyin questions"></button></div>
           <div class="rvopts"><span class="lab">Type or Scribble sentences instead of tapping words</span><button class="switch" id="bxType" aria-label="Type sentences"></button></div>
+          <div class="rvopts"><button class="btn" id="bxAi" hidden>Write new questions with Claude</button><span class="meta" id="bxMeta"></span></div>
         </div></details>
-        <div class="tqtop"><span class="meta" id="bxMeta"></span><span class="tqscore" id="bxScore"></span></div>
+        <div class="tqtop"><span class="tqscore" id="bxScore"></span><button class="bxlink" id="bxMissBtn" hidden></button></div>
         <div class="bxend" id="bxEnd" hidden>
           <div class="bxres"><span class="big" id="bxFinal"></span><span class="meaning" id="bxFinalTxt"></span></div>
           <div id="bxParts" class="bxparts"></div>
           <div class="nav"><button class="btn" id="bxRedo">Do this one again</button><button class="btn primary" id="bxNew2">New version</button></div>
         </div>
-        <p class="wlhint" id="bxHint">Stuck on a character? Tap it to see what it means. On buttons, press and hold.</p>
-        <p class="bxkeys" id="bxKeys"><span><kbd>1</kbd>–<kbd>9</kbd> choose</span><span><kbd>Enter</kbd> check, then next</span><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>⌫</kbd> undo</span><span id="bxKeyH"><kbd>H</kbd> hint</span></p>
         <div class="bxnav" id="bxNav" role="group" aria-label="Parts"></div>
         <div id="bxBody"></div>
+        <div class="bxstep" id="bxStep"><button class="btn" id="bxPrev">Back</button><span id="bxPos"></span><button class="btn" id="bxNext">Next</button></div>
         <div class="nav"><button class="btn primary" id="bxSubmit" hidden>Hand in the exam</button></div>
       </div>
     </section>
@@ -3620,6 +3648,7 @@ function spSense(W){
       case"上":if(num(b)&&!p||/^(个|周|次)$/.test(n))set("last","shàng");else if(/^(大学|小学|中学|高中|初中|班|楼|车)$/.test(n))set("to go to, get on","shàng");break;
       case"下":if(/^(个|周|次)$/.test(n))set("next","xià");else if(/^(了|着|大|雨|雪|车|楼)$/.test(n))set(/^(车|楼)$/.test(n)?"to get off, go down":"to fall (rain, snow)","xià");break;
       case"过":if(n==="得")set("to pass (time)","guò");else if(/[去来吃看喝听做学买见玩说写问想住坐儿]$/.test(p))set("(have done)","guo");else set("to spend, celebrate");break;
+      case"啦":if(W.filter(y=>y.w==="啦").length>1)set("(listing)");break;
       case"把":if(!num(a)&&!/^(这|那|哪)$/.test(p))set("(marks the object)");break;
       case"着":if(/^(凉|急)$/.test(n))set("to catch, feel","zháo");break;
       case"只":if(num(a)||/^(这|那|哪)$/.test(p)&&!/^(能|有|是|要|会|想)$/.test(n))set("(for animals)","zhī");break;
@@ -6766,7 +6795,7 @@ function bxBuild(){
   else b=[BX.fill(L,L,6),L>=17&&BX.deg(),L%2&&L>=15&&BX.mw(6),L%2===0&&L>=14&&BX.ant(6),BX.rw(L,L,6),BX.rw(L,L,4,1),BX.place(L,L,4),BX.match(L,L,4),...BX.read(1)];
   return b.filter(x=>x&&x.rows.length).map(x=>({...x,v:{},done:false}));
 }
-function bxNew(blocks,label){const k=bxKey(),o=bxS[k];bxS[k]={b:blocks||bxBuild(),n:blocks?(o?o.n:1):(o?o.n+1:1),label:label||"",end:false};bxSave();bxRender();window.scrollTo({top:0})}
+function bxNew(blocks,label){bxAt=null;const k=bxKey(),o=bxS[k];bxS[k]={b:blocks||bxBuild(),n:blocks?(o?o.n:1):(o?o.n+1:1),label:label||"",end:false};bxSave();bxRender();window.scrollTo({top:0})}
 function startBx(keep){
   if(!keep&&(bxP.mode==="rev"||bxPr()))bxP.mode="les";
   if(quizOn)exitQuiz();closeExtras();bxOn=true;runId++;$("practice").hidden=true;$("bx").hidden=false;
@@ -6799,42 +6828,50 @@ function bxRow(q,i,ex){
       :`<div class="bxans">${arr.map((j,n)=>`<button data-act="un" data-i="${i}" data-n="${n}">${r.sh[j]}</button>`).join("")}</div>`+(d?"":`<div class="bxtiles">${r.sh.map((t,j)=>`<button data-act="tile" data-i="${i}" data-v="${j}"${arr.includes(j)?" disabled":""}>${t}</button>`).join("")}</div>`));
     if(d&&!ok)fix=bxj(r.a)}
   const full=d&&q.k!=="pin"?bxFull(q,r):"";
-  const gloss=d&&full?`<details class="bxgl"${ok?"":" open"}><summary>Pinyin and English</summary>${q.k==="match"?spGloss(r.q,"")+spGloss(r.a,""):bxGloss(full,q.k==="fill"?r.a:"",r.l)}<div class="slen">${exEsc(q.k==="match"?r.qe+" "+r.ae:r.en||"")}</div></details>`:d&&q.k==="pin"?`<small class="bxen">${exEsc(r.en)}</small>`:"";
+  const enl=d&&full?(q.k==="match"?r.qe+" "+r.ae:q.w?"":r.en||""):"";const gloss=d&&full?`${enl&&!(q.k==="tiles"&&(r.h||q.o))?`<div class="bxen2">${exEsc(enl)}</div>`:""}<details class="bxgl"${ok?"":" open"}><summary>Word by word</summary>${q.k==="match"?spGloss(r.q,"")+spGloss(r.a,""):bxGloss(full,q.k==="fill"?r.a:"",r.l)}${q.w?`<div class="slen">${exEsc(r.en||"")}</div>`:""}</details>`:d&&q.k==="pin"?`<small class="bxen">${exEsc(r.en)}</small>`:"";
   const mt=!d?"":q.k==="match"?r.q+r.a:q.k==="pin"?r.w:full,mk=q.k==="fill"?r.a:q.k==="place"||q.k==="pin"?r.w:q.k==="pk"?(r.z.match(/\[(.+?)\]/)||[0,r.lb[r.a-1]])[1]:"",mo=mt&&mk?mrHtml(mt,mk):"",mi=mt?mrHtml(mt,"",mk):"";
   return `<li data-row="${i}" class="bxrow k-${q.k}${q.w?" short":""}${cls}">${num}<div class="bxq zh">${h}${fix?`<div class="bxfix">${"Answer: "}${exEsc(fix)}</div>`:""}${mo}${mi&&gloss.includes("</details>")?gloss.replace("</details>",mi+"</details>"):gloss}${bxHs(q,i)}</div>${d?`<span class="bxmk">${ok?"✓":"✕"}</span>`:`<span class="bxside"><button class="bxone" data-act="one" data-i="${i}" aria-label="Check question ${i+1}"${bxFilled(q,i)?"":" disabled"}>Check</button>${bxHb(q,i)}</span>`}</li>`;
 }
+const BXEN={"选词填空":"Fill in the blanks","辨析并选词填空":"Which word fits?","量词填空":"Measure words","写出反义词":"Opposites","写出下列词语的反义词":"Opposites","选词填空（短文）":"Fill in the story","用指定的词语改写句子":"Rewrite the sentence","用所给的词语完成句子":"Finish the sentence","用指定的词语完成对话":"Finish the conversation","连词成句":"Put the words in order","把词语放在合适的位置":"Where does the word go?","选择合适的回答":"Match the replies","阅读理解":"Reading","写拼音":"Write the pinyin","判断对错":"Right or wrong?"};
+const bxName=q=>BXEN[q.t]||q.t;
 function bxBlock(q,bi,ex){
   const got=bxGot(q),chk=bxChk(q),used=q.bank?bxUsed(q):[];
   const bank=q.bank&&!(q.done&&q.k==="fill")?`<div class="bxbank${q.k==="match"?" col":""}">${q.bank.map((w,j)=>`<button data-act="bank" data-v="${j}"${used.includes(j)?' class="used"':""}${q.done?" disabled":""}>${q.k==="match"?`<b>${"ABCDEFGH"[j]}</b> `:""}<span class="zh">${exEsc(w)}</span></button>`).join("")}</div>`:"";
-  return `<div class="bxh"><h3><span class="zh">${BXN[bi]}、${q.t}</span></h3>${chk?`<span class="bxsc">${got} / ${chk}${q.done?"":" so far"}</span>`:""}</div><p class="bxp">${q.e}</p>${q.k==="match"?"":bank}
+  return `<div class="bxh"><h3><span class="bxno">${bi+1}</span>${bxName(q)}<small class="zh">${q.t}</small></h3>${chk?`<span class="bxsc">${got} / ${chk}${q.done?"":" so far"}</span>`:""}</div><p class="bxp">${q.e}</p>${q.k==="match"?"":bank}
     ${q.text?`<div class="bxtext zh">${exEsc(q.text).replace(/\n/g,"<br>")}</div>${q.done?`<details class="bxgl"><summary>Translation</summary><div class="slen">${exEsc(q.en).replace(/\n/g,"<br>")}</div></details>`:""}`:""}
     ${q.flow?bxFlow(q):`<ol class="bxl${q.w?" cols":""}${q.k==="pin"?" cols":""}">${q.rows.map((_,i)=>bxRow(q,i,ex)).join("")}</ol>`}${q.k==="match"?bank:""}
-    ${ex||q.done?"":`<div class="bxck"><button class="btn primary" data-act="check">${chk?"Check the rest of":"Check all of"} part ${BXN[bi]}</button></div>`}`;
+    ${ex||q.done?"":`<div class="bxck"><button class="btn primary" data-act="check">${chk?"Check the rest of":"Check all of"} part ${bi+1}</button></div>`}`;
 }
 function bxDrawBlock(bi){const s=bxCur(),q=s.b[bi],el=$("bxBody").querySelector(`[data-b="${bi}"]`);el.innerHTML=bxBlock(q,bi,bxEx()&&!s.label);
   bxAtMark();bxFoot()}
-function bxFoot(){bxNavDraw();const s=bxCur(),ex=bxEx()&&!s.label,tot=s.b.reduce((a,q)=>a+q.rows.length,0),got=s.b.reduce((a,q)=>a+bxGot(q),0),chk=s.b.reduce((a,q)=>a+bxChk(q),0),fil=s.b.reduce((a,q)=>a+q.rows.filter((_,i)=>bxFilled(q,i)).length,0);
+function bxFoot(){bxNavDraw();bxStepBar();const s=bxCur(),ex=bxEx()&&!s.label,tot=s.b.reduce((a,q)=>a+q.rows.length,0),got=s.b.reduce((a,q)=>a+bxGot(q),0),chk=s.b.reduce((a,q)=>a+bxChk(q),0),fil=s.b.reduce((a,q)=>a+q.rows.filter((_,i)=>bxFilled(q,i)).length,0);
   $("bxBar").style.width=(ex&&!s.end?fil:chk)/tot*100+"%";
   $("bxMeta").textContent=s.label||`Version ${s.n}`;
   $("bxScore").innerHTML=chk?`<b>${got}</b> / ${chk}${chk<tot?` checked, ${tot-chk} to go`:""}`:ex?`${fil} of ${tot} answered`:`${tot} questions`;
   $("bxSubmit").hidden=!ex||s.end;const fin=s.b.every(q=>q.done);$("bxEnd").hidden=!fin;
   if(fin){const pc=Math.round(got/tot*100),h=bxHist.filter(x=>x.k===bxKey());$("bxFinal").textContent=pc+"%";
     $("bxFinalTxt").textContent=`${got} of ${tot} right`+(bxHp()?(n=>n?`, ${n} with a hint`:"")(s.b.reduce((a,q)=>a+q.rows.filter((_,i)=>q.h&&q.h[i]&&bxRight(q,i)).length,0)):"")+(h.length>1?`. Best ${Math.max(...h.map(x=>x.p))}%, last ${h.length>1?h[h.length-2].p:pc}%`:"");
-    $("bxParts").innerHTML=s.b.map((q,i)=>{const g=q.rows.filter((_,j)=>bxRight(q,j)).length;return `<button data-jump="${i}"><span class="zh">${BXN[i]}、${q.t}</span><i><u style="width:${g/q.rows.length*100}%"></u></i><span>${g} / ${q.rows.length}</span></button>`}).join("")}
+    $("bxParts").innerHTML=s.b.map((q,i)=>{const g=q.rows.filter((_,j)=>bxRight(q,j)).length;return `<button data-jump="${i}"><span>${i+1}. ${bxName(q)}</span><i><u style="width:${g/q.rows.length*100}%"></u></i><span>${g} / ${q.rows.length}</span></button>`}).join("")}
   const mm=bxMs().length;$("bxMissBtn").hidden=!mm;$("bxMissBtn").textContent=`Practice my mistakes (${mm})`;
 }
 // ---- a computer: parts strip, and the whole test from the keyboard
-function bxNavDraw(){const s=bxCur();$("bxNav").innerHTML=s.b.map((q,i)=>{const n=q.rows.length,f=q.rows.filter((_,j)=>bxFilled(q,j)).length;return `<button data-n="${i}" class="${q.done?"done":f?"some":""}" title="${q.t}, ${f} of ${n} answered">${BXN[i]}</button>`}).join("");$("bxKeyH").hidden=!bxHp()}
-$("bxNav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const i=+b.dataset.n,q=bxCur().b[i],k=q.rows.findIndex((_,j)=>!bxFilled(q,j));bxAt=[i,k<0?0:k];bxAtMark();const el=$("bxBody").querySelector(`[data-b="${i}"]`);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-58,behavior:"smooth"})};
-let bxAt=null;
+function bxNavDraw(){const s=bxCur();$("bxNav").innerHTML=s.b.map((q,i)=>{const n=q.rows.length,f=q.rows.filter((_,j)=>bxFilled(q,j)).length;return `<button data-n="${i}" class="${q.done?"done":f?"some":""}${bxAt&&bxAt[0]===i?" here":""}" title="${bxName(q)}, ${f} of ${n} answered" aria-label="Part ${i+1}, ${bxName(q)}">${i+1}</button>`}).join("");$("bxKeyH").hidden=!bxHp()}
+$("bxNav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const i=+b.dataset.n,q=bxCur().b[i],k=q.rows.findIndex((_,j)=>!bxFilled(q,j));bxGo(i,k<0?0:k);if(bxOne())return;const el=$("bxBody").querySelector(`[data-b="${i}"]`);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-58,behavior:"smooth"})};
+let bxAt=null,bxShownK="";
 const bxAtEl=()=>bxAt&&$("bxBody").querySelector(bxCur().b[bxAt[0]]&&bxCur().b[bxAt[0]].flow?`[data-b="${bxAt[0]}"] .fl[data-i="${bxAt[1]}"]`:`[data-b="${bxAt[0]}"] [data-row="${bxAt[1]}"]`);
-function bxAtMark(){$("bxBody").querySelectorAll(".at").forEach(x=>x.classList.remove("at"));const el=bxAtEl();if(el)el.classList.add("at")}
+const bxOne=()=>!!bxP.one,bxTop=()=>{const nav=$("bxNav").offsetParent,y=$("bxBody").getBoundingClientRect().top;if(!nav||y<40)window.scrollTo({top:y+scrollY-(nav?70:12)})},bxCount=()=>{const s=bxCur();let n=0,at=0;s.b.forEach((q,b)=>q.rows.forEach((_,i)=>{n++;if(bxAt&&bxAt[0]===b&&bxAt[1]===i)at=n}));return[at,n]};
+function bxAtFix(){const s=bxCur();if(bxAt&&s.b[bxAt[0]]&&s.b[bxAt[0]].rows[bxAt[1]])return;bxAt=null;if(!bxOne())return;const b=Math.max(0,s.b.findIndex(q=>!q.done));bxAt=[b,Math.max(0,s.b[b].rows.findIndex((_,i)=>!bxDn(s.b[b],i)))]}
+function bxStepBar(){if(!bxOne())return;const [a,n]=bxCount(),[b,i]=bxAt||[0,0],q=bxCur().b[b];$("bxPos").textContent=`${a} of ${n}`;$("bxPrev").disabled=a<=1;$("bxNext").disabled=a>=n;const d=q&&bxDn(q,i);$("bxNext").textContent=d||q&&bxFilled(q,i)&&bxP.mode==="ex"?"Next":"Skip";$("bxNext").classList.toggle("primary",!!d)}
+$("bxPrev").onclick=()=>bxStep(-1);$("bxNext").onclick=()=>bxStep(1);
+$("bxView").onclick=e=>{const b=e.target.closest("button");if(!b)return;bxP.one=b.dataset.v==="1";bxSave();bxRender();if(bxP.one)bxTop();else if(bxAt){const el=bxAtEl();if(el)el.scrollIntoView({block:"center"})}};
+function bxAtMark(){bxAtFix();$("bxBody").querySelectorAll(".bxb.cur").forEach(x=>x.classList.remove("cur"));if(bxAt){const c=$("bxBody").querySelector(`[data-b="${bxAt[0]}"]`);if(c)c.classList.add("cur")}bxStepBar();$("bxBody").querySelectorAll(".at").forEach(x=>x.classList.remove("at"));const el=bxAtEl();if(el)el.classList.add("at");$("bxNav").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("here",!!bxAt&&i===bxAt[0]))}
 function bxGo(b,i,focus){bxAt=[b,i];const s=bxCur(),q=s.b[b];if(q.bank&&!bxDn(q,i)&&q.sel!==i){q.sel=i;bxDrawBlock(b)}else bxAtMark();
-  const el=bxAtEl();if(!el)return;const r=el.getBoundingClientRect(),bk=q.bank&&q.k!=="match"?150:70;if(r.top<bk||r.bottom>innerHeight-40)window.scrollBy({top:r.top-Math.max(bk+20,innerHeight*.35),behavior:"smooth"});
+  const el=bxAtEl();if(!el)return;if(bxOne())bxTop();
+  const r=el.getBoundingClientRect(),bk=q.bank&&q.k!=="match"?150:70;if(!bxOne()&&(r.top<bk||r.bottom>innerHeight-40))window.scrollBy({top:r.top-Math.max(bk+20,innerHeight*.35),behavior:"smooth"});
   const inp=el.querySelector("input");if(inp&&!inp.disabled)inp.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.matches("#bxBody input"))document.activeElement.blur()}
 function bxStep(d){const s=bxCur();if(!bxAt){const b=s.b.findIndex(q=>!q.done);if(b<0)return;const i=s.b[b].rows.findIndex((_,j)=>!bxDn(s.b[b],j));return bxGo(b,i)}
   let [b,i]=bxAt;i+=d;while(s.b[b]&&(i<0||i>=s.b[b].rows.length)){b+=d;if(!s.b[b])return;i=d>0?0:s.b[b].rows.length-1}bxGo(b,i)}
-$("bxBody").addEventListener("pointerdown",e=>{const r=e.target.closest("[data-row],.fl");if(!r)return;bxAt=[+r.closest("[data-b]").dataset.b,+(r.dataset.row??r.dataset.i)];bxAtMark()});
+$("bxBody").addEventListener("click",e=>{const r=e.target.closest("[data-row],.fl");if(!r)return;bxAt=[+r.closest("[data-b]").dataset.b,+(r.dataset.row??r.dataset.i)];if(!e.target.closest("[data-act]"))bxAtMark()},true);
 document.addEventListener("keydown",e=>{
   if(!bxOn||$("bx").hidden||e.metaKey||e.ctrlKey||e.altKey||!$("finder").hidden||!$("settings").hidden)return;
   const inp=e.target.closest&&e.target.closest("input,textarea,select"),k=e.key;
@@ -6863,10 +6900,10 @@ function bxRender(){
   $("bxLes").hidden=ex||bxPr();$("bxPs").hidden=!bxPr();$("bxPs").value=bxP.ps;$("bxLes").innerHTML=[11,12,13,14,15,16,17,18,19,20].map(n=>`<option value="${n}"${n===bxP.l?" selected":""}>Lesson ${n}</option>`).join("");
   $("bxRl").hidden=!rv;$("bxRl").value=bxP.rl;$("bxNewBtn").textContent=bxRv()&&(bxPr()?bxP.ps==="t-slides":bxP.rl==="slides")?"Start over":"New version";$("bxNew2").textContent=$("bxNewBtn").textContent;$("bxRange").hidden=!ex||rv;$("bxRange").value=bxP.from+"-"+bxP.to;$("bxLen").hidden=!ex||rv;$("bxLen").value=bxP.len;
   $("bxPinRow").hidden=!ex||rv;for(const [id,k] of [["bxPin","pin"],["bxType","type"]])$(id).setAttribute("aria-pressed",!!bxP[k]);
-  $("bxOptSum").textContent=bxP.type?"Typing sentences":"Tapping words";
+  $("bxOptSum").textContent="Help and options";document.querySelectorAll("#bxView button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="1")===!!bxP.one));$("bx").classList.toggle("one",!!bxP.one);
   $("bxAi").hidden=!tkSample;{const off=ex&&!bxHp()&&!s.label&&!s.end;$("bxBody").classList.toggle("lkon",!off);$("bxHint").hidden=off}
   $("bxBody").innerHTML=s.b.map((q,i)=>`<section class="bxb" data-b="${i}"></section>`).join("");
-  s.b.forEach((_,i)=>bxDrawBlock(i));
+  if(bxAt&&bxShownK!==bxKey())bxAt=null;bxShownK=bxKey();s.b.forEach((_,i)=>bxDrawBlock(i));
 }
 function bxMark(q,only){
   const one=only!==undefined;q.ck=q.ck||{};
@@ -6956,7 +6993,7 @@ $("bxLes").onchange=e=>{bxP.l=+e.target.value;bxSave();if(!bxCur())bxNew();else 
 $("bxRange").onchange=e=>{[bxP.from,bxP.to]=e.target.value.split("-").map(Number);bxNew()};$("bxLen").onchange=e=>{bxP.len=e.target.value;bxNew()};
 for(const [id,k] of [["bxPin","pin"],["bxType","type"]])$(id).onclick=()=>{bxP[k]=!bxP[k];bxSave();if(k==="type"){bxCur().b.forEach(q=>{if(q.k==="tiles"&&!q.done)q.rows.forEach((_,i)=>{if(!bxDn(q,i))delete q.v[i]})});bxRender()}else bxNew()};
 $("bxNewBtn").onclick=$("bxNew2").onclick=()=>bxNew();$("bxMissBtn").onclick=bxMistakes;$("bxAi").onclick=bxWrite;
-$("bxRedo").onclick=()=>{const s=bxCur();s.end=false;s.b.forEach(q=>{q.v={};q.ck={};q.h={};q.done=false;if(q.k==="tiles")q.rows.forEach(r=>r.sh=bxShuf(r.a,r.x))});bxSave();bxRender();window.scrollTo({top:0})};
+$("bxRedo").onclick=()=>{bxAt=null;const s=bxCur();s.end=false;s.b.forEach(q=>{q.v={};q.ck={};q.h={};q.done=false;if(q.k==="tiles")q.rows.forEach(r=>r.sh=bxShuf(r.a,r.x))});bxSave();bxRender();window.scrollTo({top:0})};
 $("startBx").onclick=()=>startBx();$("startBr").onclick=()=>startBr();$("startBp").onclick=()=>{bxP.mode="prac";startBx(1)};$("bxPs").onchange=e=>{bxP.ps=e.target.value;bxSave();if(!bxCur())bxNew();else bxRender();window.scrollTo({top:0})};$("bxRl").onchange=e=>{bxP.rl=e.target.value;bxSave();if(!bxCur())bxNew();else bxRender();window.scrollTo({top:0})};
 
 // tap (or press and hold, on buttons) any character in Exam practice or the speaking & listening exam to see the word it's in
@@ -7605,6 +7642,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="5e1188a73a";
+window.BD_VERSION="6c49cd3dc7";
 </script>
 </body></html>
