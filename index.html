@@ -1603,6 +1603,29 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
 .bxend{background:var(--well);border-radius:var(--r-lg);padding:20px}.bxres{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .bxparts button{display:grid;grid-template-columns:minmax(0,1fr) 110px 58px;gap:14px;align-items:center;width:100%;border:0;background:none;color:var(--ink);text-align:left;min-height:44px;padding:4px 0}.bxparts i{height:3px;background:var(--line);display:block}.bxparts i u{display:block;height:100%;background:var(--ac)}.bxparts button>span:last-child{text-align:right;color:var(--muted)}
 @media(max-width:560px){.bxq{font-size:1.2rem}.bxpick .btn{flex:1 1 auto}.bxparts button{grid-template-columns:minmax(0,1fr) 60px 50px}.bxtf{margin-left:0}}
+/* ---------- on a computer, with a mouse ---------- */
+.bxkeys,.bxnav{display:none}
+#lkTip{position:fixed;z-index:90;display:flex;align-items:baseline;gap:9px;max-width:min(440px,92vw);padding:8px 13px;border-radius:8px;background:var(--ink);color:var(--page);font-size:.95rem;line-height:1.35;pointer-events:none;box-shadow:0 6px 20px rgba(10,18,40,.18)}#lkTip b{font-size:1.15rem;font-weight:600;white-space:nowrap}#lkTip .p{white-space:nowrap;font-weight:600}#lkTip .e{opacity:.82}
+#lkTipM{position:fixed;z-index:89;height:2px;background:var(--ac);pointer-events:none}
+@media (min-width:901px){
+  html.mouse .bxkeys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 16px;color:var(--muted);font-size:.86rem}html.mouse .bxkeys[hidden],html.mouse .bxkeys [hidden]{display:none}
+  kbd{display:inline-block;min-width:1.7em;padding:1px 6px;margin-right:3px;border:1px solid var(--edge);border-radius:5px;background:var(--well);color:var(--ink);font:500 .82rem/1.5 var(--f-ui,inherit);text-align:center}
+  .bxnav{display:flex;gap:2px;position:sticky;top:0;z-index:7;background:var(--page);padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .bxnav button{flex:0 1 46px;min-width:0;min-height:34px;border:0;border-radius:6px;background:none;color:var(--muted);font:500 .95rem/1 var(--f-zh,inherit);padding:0 4px;white-space:nowrap}.bxnav button:hover{background:var(--well);color:var(--ink)}.bxnav .some{color:var(--ac)}.bxnav .done{color:var(--jade-d);font-weight:700}
+  .bxnav:has(button:nth-child(17)) button{flex-basis:0;flex-grow:1;font-size:.8rem;padding:0 1px}
+  html.mouse .bxbank:not(.col){position:sticky;top:51px;z-index:6;box-shadow:0 0 0 1px var(--line)}
+  html.mouse .bxside{flex-direction:row;gap:10px;align-items:center}html.mouse .bxside .bxone{min-height:36px;padding:0 8px;border-radius:6px}html.mouse .bxone:hover:not(:disabled){background:var(--ac-soft)}html.mouse .bxside .bxone:nth-child(2){order:-1;color:var(--muted)}html.mouse .bxside .bxone:nth-child(2):hover{color:var(--ac)}
+  html.mouse .bxrow{padding:9px 10px;margin:0 -10px;border-radius:8px}html.mouse .bxrow.at{background:var(--well)}html.mouse .bxslot.fl.at{outline:2px solid var(--ac);outline-offset:1px}
+  html.mouse .bxb{padding:20px 0 18px;scroll-margin-top:58px}
+  html.mouse .bxbank:not(.col) button,html.mouse .bxrow.at .bxtiles button{position:relative;padding-left:24px}
+  html.mouse .bxbank:not(.col),html.mouse .bxtiles{counter-reset:k}html.mouse .bxbank:not(.col) button,html.mouse .bxtiles button{counter-increment:k}
+  html.mouse .bxbank:not(.col) button:nth-child(-n+9)::before,html.mouse .bxrow.at .bxtiles button:nth-child(-n+9)::before{content:counter(k);position:absolute;left:8px;top:6px;font:500 .7rem/1 var(--f-ui,inherit);color:var(--muted)}
+  html.mouse .bxbank button:hover:not(:disabled),html.mouse .bxtiles button:hover:not(:disabled),html.mouse .bxtf button:hover:not([aria-pressed="true"]),html.mouse .bxlet:hover:not(.on){border-color:var(--ac);color:var(--ac)}html.mouse .bxslot:hover{background:var(--ac-soft)}
+  html.mouse .seg{flex-wrap:wrap;overflow:visible;-webkit-mask:none;mask:none}
+  html.mouse .pgtext .c:hover{color:var(--ac)}
+}
+@media (min-width:901px) and (max-height:880px){.rail{gap:10px}.menu button{min-height:30px!important;padding-top:1px;padding-bottom:1px}.mhead{margin:4px 0 0}}
+@media (min-width:901px) and (max-height:700px){.menu button{min-height:26px!important}.menu button .ti{height:24px}}
 .wdbar .fccount b{color:var(--ac)}.fccount,.fccount b,.meta,.tqscore,.fdL span{font-variant-numeric:normal}
 #practice .words{order:3;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.mark,.due){background:#b5372b;color:#fff}}
@@ -2147,6 +2170,8 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
           <div class="nav"><button class="btn" id="bxRedo">Do this one again</button><button class="btn primary" id="bxNew2">New version</button></div>
         </div>
         <p class="wlhint" id="bxHint">Stuck on a character? Tap it to see what it means. On buttons, press and hold.</p>
+        <p class="bxkeys" id="bxKeys"><span><kbd>1</kbd>–<kbd>9</kbd> choose</span><span><kbd>Enter</kbd> check, then next</span><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>⌫</kbd> undo</span><span id="bxKeyH"><kbd>H</kbd> hint</span></p>
+        <div class="bxnav" id="bxNav" role="group" aria-label="Parts"></div>
         <div id="bxBody"></div>
         <div class="nav"><button class="btn primary" id="bxSubmit" hidden>Hand in the exam</button></div>
       </div>
@@ -2295,7 +2320,7 @@ mark.omme{border-radius:0;border-bottom:1.5px solid var(--ac)}
   <button data-go="startRv" data-c="red" data-scr="rv"><span class="ti"><svg class="ico"><use href="#i-review"/></svg></span>Review<span class="due" id="rvDueTab"></span></button>
   <button data-go="navWrite" data-c="sky" data-scr="practice"><span class="ti"><svg class="ico"><use href="#i-brush"/></svg></span>Write</button>
   <button data-go="startSp" data-c="tang" data-scr="sp"><span class="ti"><svg class="ico"><use href="#i-talk"/></svg></span>Speak</button>
-  <button data-sheet="tsTest" data-c="jade" data-scr="quiz mc tq wo ex sl om"><span class="ti"><svg class="ico"><use href="#i-test"/></svg></span>Test</button>
+  <button data-sheet="tsTest" data-c="jade" data-scr="quiz mc tq wo ex bx sl om"><span class="ti"><svg class="ico"><use href="#i-test"/></svg></span>Test</button>
   <button data-go="startPg" data-c="jade" data-scr="pg"><span class="ti"><svg class="ico"><use href="#i-passage"/></svg></span>Passage</button>
   <button data-sheet="tsWords" data-c="grape" data-scr="wl pn"><span class="ti"><svg class="ico"><use href="#i-book"/></svg></span>Words</button>
 </nav>
@@ -2777,8 +2802,8 @@ $("lessonSel").onchange=e=>{
 const SCREENS=["practice","quiz","rv","sp","mc","tq","wo","pg","wl","pn","ex","bx","sl","om"];
 function currentScreen(){return SCREENS.find(id=>!$(id).hidden)||"practice"}
 // the sidebar marks whichever activity is on screen
-function syncMenu(){const cur=currentScreen();document.querySelectorAll("#menu button").forEach(b=>{if(b.dataset.screen===cur)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  document.querySelectorAll("#tabbar button,.tabsheet button").forEach(b=>{if(b.dataset.scr.split(" ").includes(cur))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+function syncMenu(){const cur=currentScreen(),sub=cur==="bx"?(typeof bxSub==="function"?bxSub():cur):cur;document.querySelectorAll("#menu button").forEach(b=>{if(b.dataset.screen===sub)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  document.querySelectorAll("#tabbar button,.tabsheet button").forEach(b=>{if(b.dataset.scr.split(" ").includes(b.closest(".tabsheet")?sub:cur))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   const root=document.documentElement;[...root.classList].filter(c=>c.startsWith("scr-")).forEach(c=>root.classList.remove(c));root.classList.add("scr-"+cur);
   if(syncMenu.last!==cur){syncMenu.last=cur;if(bdReady)store.set("bd-screen",cur);replay($(cur),"enter")}}
 // bottom tab bar: plain tabs press the matching sidebar button; Test and Words open a small menu
@@ -6723,7 +6748,7 @@ function bxRow(q,i,ex){
     if(d&&!ok)fix=bxj(r.a)}
   const full=d&&q.k!=="pin"?bxFull(q,r):"";
   const gloss=d&&full?`<details class="bxgl"${ok?"":" open"}><summary>Pinyin and English</summary>${q.k==="match"?spGloss(r.q,"")+spGloss(r.a,""):bxGloss(full,q.k==="fill"?r.a:"",r.l)}<div class="slen">${exEsc(q.k==="match"?r.qe+" "+r.ae:r.en||"")}</div></details>`:d&&q.k==="pin"?`<small class="bxen">${exEsc(r.en)}</small>`:"";
-  return `<li class="bxrow k-${q.k}${q.w?" short":""}${cls}">${num}<div class="bxq zh">${h}${fix?`<div class="bxfix">${"Answer: "}${exEsc(fix)}</div>`:""}${gloss}${bxHs(q,i)}</div>${d?`<span class="bxmk">${ok?"✓":"✕"}</span>`:`<span class="bxside"><button class="bxone" data-act="one" data-i="${i}" aria-label="Check question ${i+1}"${bxFilled(q,i)?"":" disabled"}>Check</button>${bxHb(q,i)}</span>`}</li>`;
+  return `<li data-row="${i}" class="bxrow k-${q.k}${q.w?" short":""}${cls}">${num}<div class="bxq zh">${h}${fix?`<div class="bxfix">${"Answer: "}${exEsc(fix)}</div>`:""}${gloss}${bxHs(q,i)}</div>${d?`<span class="bxmk">${ok?"✓":"✕"}</span>`:`<span class="bxside"><button class="bxone" data-act="one" data-i="${i}" aria-label="Check question ${i+1}"${bxFilled(q,i)?"":" disabled"}>Check</button>${bxHb(q,i)}</span>`}</li>`;
 }
 function bxBlock(q,bi,ex){
   const got=bxGot(q),chk=bxChk(q),used=q.bank?bxUsed(q):[];
@@ -6734,8 +6759,8 @@ function bxBlock(q,bi,ex){
     ${ex||q.done?"":`<div class="bxck"><button class="btn primary" data-act="check">${chk?"Check the rest of":"Check all of"} part ${BXN[bi]}</button></div>`}`;
 }
 function bxDrawBlock(bi){const s=bxCur(),q=s.b[bi],el=$("bxBody").querySelector(`[data-b="${bi}"]`);el.innerHTML=bxBlock(q,bi,bxEx()&&!s.label);
-  bxFoot()}
-function bxFoot(){const s=bxCur(),ex=bxEx()&&!s.label,tot=s.b.reduce((a,q)=>a+q.rows.length,0),got=s.b.reduce((a,q)=>a+bxGot(q),0),chk=s.b.reduce((a,q)=>a+bxChk(q),0),fil=s.b.reduce((a,q)=>a+q.rows.filter((_,i)=>bxFilled(q,i)).length,0);
+  bxAtMark();bxFoot()}
+function bxFoot(){bxNavDraw();const s=bxCur(),ex=bxEx()&&!s.label,tot=s.b.reduce((a,q)=>a+q.rows.length,0),got=s.b.reduce((a,q)=>a+bxGot(q),0),chk=s.b.reduce((a,q)=>a+bxChk(q),0),fil=s.b.reduce((a,q)=>a+q.rows.filter((_,i)=>bxFilled(q,i)).length,0);
   $("bxBar").style.width=(ex&&!s.end?fil:chk)/tot*100+"%";
   $("bxMeta").textContent=s.label||`Version ${s.n}`;
   $("bxScore").innerHTML=chk?`<b>${got}</b> / ${chk}${chk<tot?` checked, ${tot-chk} to go`:""}`:ex?`${fil} of ${tot} answered`:`${tot} questions`;
@@ -6745,7 +6770,40 @@ function bxFoot(){const s=bxCur(),ex=bxEx()&&!s.label,tot=s.b.reduce((a,q)=>a+q.
     $("bxParts").innerHTML=s.b.map((q,i)=>{const g=q.rows.filter((_,j)=>bxRight(q,j)).length;return `<button data-jump="${i}"><span class="zh">${BXN[i]}、${q.t}</span><i><u style="width:${g/q.rows.length*100}%"></u></i><span>${g} / ${q.rows.length}</span></button>`}).join("")}
   const mm=bxMs().length;$("bxMissBtn").hidden=!mm;$("bxMissBtn").textContent=`Practice my mistakes (${mm})`;
 }
+// ---- a computer: parts strip, and the whole test from the keyboard
+function bxNavDraw(){const s=bxCur();$("bxNav").innerHTML=s.b.map((q,i)=>{const n=q.rows.length,f=q.rows.filter((_,j)=>bxFilled(q,j)).length;return `<button data-n="${i}" class="${q.done?"done":f?"some":""}" title="${q.t}, ${f} of ${n} answered">${BXN[i]}</button>`}).join("");$("bxKeyH").hidden=!bxHp()}
+$("bxNav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const i=+b.dataset.n,q=bxCur().b[i],k=q.rows.findIndex((_,j)=>!bxFilled(q,j));bxAt=[i,k<0?0:k];bxAtMark();const el=$("bxBody").querySelector(`[data-b="${i}"]`);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-58,behavior:"smooth"})};
+let bxAt=null;
+const bxAtEl=()=>bxAt&&$("bxBody").querySelector(bxCur().b[bxAt[0]]&&bxCur().b[bxAt[0]].flow?`[data-b="${bxAt[0]}"] .fl[data-i="${bxAt[1]}"]`:`[data-b="${bxAt[0]}"] [data-row="${bxAt[1]}"]`);
+function bxAtMark(){$("bxBody").querySelectorAll(".at").forEach(x=>x.classList.remove("at"));const el=bxAtEl();if(el)el.classList.add("at")}
+function bxGo(b,i,focus){bxAt=[b,i];const s=bxCur(),q=s.b[b];if(q.bank&&!bxDn(q,i)&&q.sel!==i){q.sel=i;bxDrawBlock(b)}else bxAtMark();
+  const el=bxAtEl();if(!el)return;const r=el.getBoundingClientRect(),bk=q.bank&&q.k!=="match"?150:70;if(r.top<bk||r.bottom>innerHeight-40)window.scrollBy({top:r.top-Math.max(bk+20,innerHeight*.35),behavior:"smooth"});
+  const inp=el.querySelector("input");if(inp&&!inp.disabled)inp.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.matches("#bxBody input"))document.activeElement.blur()}
+function bxStep(d){const s=bxCur();if(!bxAt){const b=s.b.findIndex(q=>!q.done);if(b<0)return;const i=s.b[b].rows.findIndex((_,j)=>!bxDn(s.b[b],j));return bxGo(b,i)}
+  let [b,i]=bxAt;i+=d;while(s.b[b]&&(i<0||i>=s.b[b].rows.length)){b+=d;if(!s.b[b])return;i=d>0?0:s.b[b].rows.length-1}bxGo(b,i)}
+$("bxBody").addEventListener("pointerdown",e=>{const r=e.target.closest("[data-row],.fl");if(!r)return;bxAt=[+r.closest("[data-b]").dataset.b,+(r.dataset.row??r.dataset.i)];bxAtMark()});
+document.addEventListener("keydown",e=>{
+  if(!bxOn||$("bx").hidden||e.metaKey||e.ctrlKey||e.altKey||!$("finder").hidden||!$("settings").hidden)return;
+  const inp=e.target.closest&&e.target.closest("input,textarea,select"),k=e.key;
+  if(inp&&(!inp.closest("#bxBody")||!/^(Enter|ArrowUp|ArrowDown)$/.test(k)||e.isComposing))return;
+  if(k==="ArrowDown"||k==="ArrowUp"){e.preventDefault();return bxStep(k==="ArrowDown"?1:-1)}
+  const ctl=e.target.closest&&e.target.closest("button,summary");if((k==="Enter"||k===" ")&&ctl&&!ctl.closest("#bxBody"))return;
+  if(k==="Enter"&&!bxAt){e.preventDefault();return bxStep(1)}
+  if(!bxAt)if(/^[1-9]$/.test(k))bxStep(1);else return;
+  const [b,i]=bxAt,q=bxCur().b[b];if(!q)return;const blk=$("bxBody").querySelector(`[data-b="${b}"]`),row=q.flow?blk:blk.querySelector(`[data-row="${i}"]`),hit=x=>{if(x&&!x.disabled)x.click()};
+  if(k==="Enter"){e.preventDefault();if(bxDn(q,i))return bxStep(1);if(!bxFilled(q,i)){toast("Answer this one first, or press ↓ to skip it.");return}
+    if(q.flow&&q.last!==i){q.last=i;bxDrawBlock(b)}if(document.activeElement)document.activeElement.blur();hit(blk.querySelector(`[data-act="one"][data-i="${i}"]`));return bxAtMark()}
+  if(bxDn(q,i))return;
+  if(k==="h"||k==="H"){if(bxHp())hit(blk.querySelector(`[data-act="hint"][data-i="${i}"]`));return}
+  if(k==="Backspace"){e.preventDefault();if(q.k==="tiles"){if(Array.isArray(q.v[i])&&q.v[i].length)q.v[i].pop()}else q.v[i]=null;bxSave();return bxDrawBlock(b)}
+  let n=/^[1-9]$/.test(k)?+k-1:-1;if(n<0&&/^[a-h]$/i.test(k)&&(q.k==="place"||q.k==="match"))n=k.toLowerCase().charCodeAt(0)-97;if(n<0)return;e.preventDefault();
+  if(q.bank){q.sel=i;hit(blk.querySelectorAll("[data-act=bank]")[n]);bxAtMark()}
+  else if(q.k==="tiles")hit(row.querySelectorAll("[data-act=tile]")[n]);
+  else hit(row.querySelectorAll("[data-act=let],[data-act=tf],[data-act=pk]")[n]);
+});
+function bxSub(){try{return bxP.mode==="rev"?"bxr":bxPr()?"bxp":"bx"}catch(e){return "bx"}}
 function bxRender(){
+  if(bxOn)setTimeout(syncMenu,0);
   bxDoneAll();const s=bxCur(),ex=bxEx(),rv=bxP.mode==="rev";
   document.querySelectorAll("#bxMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===bxP.mode));
   $("bxTitle").textContent=bxPr()?"Practice final exam":rv?"Final exam review":ex?"Final exam":"Textbook exercises";
@@ -6925,6 +6983,41 @@ document.addEventListener("click",e=>{
   lkClose();
 },true);
 document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest(LK_ZONES)&&lkHit(e.clientX,e.clientY,e.target))e.preventDefault()},true);
+// with a mouse: rest the pointer on a word to see what it means, right-click for the full card
+let lkTipT=0,lkTipK="";const lkMouse=()=>document.documentElement.classList.contains("mouse");
+function lkTipOff(){clearTimeout(lkTipT);lkTipK="";const a=$("lkTip");if(a)a.remove();const m=$("lkTipM");if(m)m.remove()}
+const lkHover=el=>{if(!el||!el.closest||el.closest(".lkpop,#lkTip,.pcTop"))return false;if(el.closest("#pgText"))return !!el.closest(".c");
+  if(!el.closest(LK_ZONES))return false;if(el.closest(".tqchar")&&exOn&&exQ[exI]&&exQ[exI].k==="py"&&!$("exCheck").hidden)return false;
+  return !(el.closest(".k-pk u")&&!el.closest(".bxrow").matches(".ok,.no"))}; // those ask for the sound of the underlined character
+function lkTipShow(text,pos,rect,mark){const a=segAt(text,pos),L=lkIndex().get(a.w)||lkExtra(a.w);lkTipOff();if(!L&&!a.x.en)return;
+  const d=document.createElement("div");d.id="lkTip";d.innerHTML=`<b class="zh">${a.w}</b><span class="p">${exEsc(a.x.dpy||(L?L.py:""))}</span><span class="e">${exEsc(a.x.en&&a.x.en!==(L&&pgShort(L.en))&&/^\(|^to spend|^how$/.test(a.x.en)?a.x.en:(L?L.en:a.x.en).split(";").slice(0,2).join(";"))}</span>`;
+  document.body.appendChild(d);const r=mark?mark(a):rect,w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+"px";d.style.top=(r.top-h-8>4?r.top-h-8:r.bottom+8)+"px";
+  const m=document.createElement("div");m.id="lkTipM";m.style.cssText=`left:${r.left}px;top:${r.bottom-1}px;width:${r.width}px`;document.body.appendChild(m)}
+document.addEventListener("pointermove",e=>{
+  const root=document.documentElement;if(e.pointerType!=="mouse"){if(root.classList.contains("mouse"))root.classList.remove("mouse");return}root.classList.add("mouse");
+  if(e.buttons||$("lkPop")||!lkHover(e.target)){if(lkTipK)lkTipOff();else clearTimeout(lkTipT);return}
+  const x=e.clientX,y=e.clientY,el=e.target;
+  const h=lkHit(x,y,el);if(!h||x<h.rect.left-3||x>h.rect.right+3||y<h.rect.top-4||y>h.rect.bottom+4){if(lkTipK)lkTipOff();else clearTimeout(lkTipT);return}
+  let text=h.node.data,pos=h.o,mark=a=>{const rg=document.createRange();rg.setStart(h.node,a.s);rg.setEnd(h.node,Math.min(h.node.data.length,a.s+a.w.length));return rg.getBoundingClientRect()};
+  const c=el.closest("#pgText .c");if(c){const sib=[...document.querySelectorAll(`#pgText .c[data-t="${c.dataset.t}"]`)],k=sib.indexOf(c);let a=k,b=k;while(a>0&&+sib[a-1].dataset.k===+sib[a].dataset.k-1)a--;while(b<sib.length-1&&+sib[b+1].dataset.k===+sib[b].dataset.k+1)b++;
+    const run=sib.slice(a,b+1);text=run.map(z=>z.textContent).join("");pos=k-a;mark=q=>{const f=run[q.s].getBoundingClientRect(),l=run[q.s+q.w.length-1].getBoundingClientRect();return f.top===l.top?new DOMRect(f.left,f.top,l.right-f.left,f.height):c.getBoundingClientRect()}}
+  const a=segAt(text,pos),r=mark(a),key=a.w+Math.round(r.left)+"|"+Math.round(r.top+scrollY);if(key===lkTipK)return;const quick=!!$("lkTip");lkTipOff();lkTipK=key;lkTipT=setTimeout(()=>{if(el.isConnected){lkTipShow(text,pos,r,mark);lkTipK=key}},quick?60:280);
+},{passive:true});
+document.addEventListener("pointerdown",lkTipOff,true);document.addEventListener("keydown",e=>{lkTipOff();if(e.key==="Escape"){lkClose();if(!pgCardEl().hidden)pgCardClose()}});document.documentElement.addEventListener("mouseleave",lkTipOff);window.addEventListener("scroll",lkTipOff,{passive:true});
+document.addEventListener("contextmenu",e=>{if(!lkMouse()||!lkHover(e.target)||e.target.closest("#pgText"))return;const h=lkHit(e.clientX,e.clientY,e.target);if(!h)return;e.preventDefault();lkTipOff();if(lkDown){clearTimeout(lkDown.t);lkDown=null}lkShowAt(h)},true);
+// on a computer the instructions say click and hover
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){document.documentElement.classList.add("mouse");
+  const say=s=>s.replace(/Tap it to see what it means\. On (?:answer )?buttons, press and hold\.?/g,"Rest the pointer on it to see what it means, or right-click for more.").replace(/Tap anything else to see what it means/g,"Rest the pointer on anything else to see what it means").replace(/\bTap words, get hints/g,"Look words up, get hints").replace(/\bTapping words\b/g,"Clicking words").replace(/\btapping words\b/g,"clicking words").replace(/\bTap\b/g,"Click").replace(/(, |then |can |to stop|: )tap\b/g,"$1click").replace(/\btap (again|to|the|a|Check|Show)\b(?! lightly)/g,"click $1");
+  const fix=n=>{if(n.nodeType===3){if(/\btap/i.test(n.data)&&!(n.parentElement&&n.parentElement.closest("script,style,textarea,.lkpop,#lkTip,.en,.e,.spw,.wlrows"))){const s=say(n.data);if(s!==n.data)n.data=s}}else if(n.nodeType===1&&/\btap/i.test(n.textContent)){const w=document.createTreeWalker(n,4);let x;while(x=w.nextNode())fix(x)}};
+  fix(document.body);new MutationObserver(l=>l.forEach(m=>m.type==="characterData"?fix(m.target):m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true,characterData:true})}
+// keys for the exam practice and listening screens and the passage cards
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest&&e.target.closest("input,textarea,select")||!$("finder").hidden||!$("settings").hidden)return;const cur=currentScreen(),on=x=>x&&!x.disabled&&x.offsetParent;
+  if(cur==="ex"||cur==="sl"){const box=$(cur+"Body");if(e.key==="Enter"&&!(e.target.closest&&e.target.closest("button"))){const b=[$(cur+"Next"),$(cur+"Check")].find(on);if(b){e.preventDefault();b.click()}}
+    else if(/^[1-9]$/.test(e.key)){const b=[...box.querySelectorAll(".slopts button")][+e.key-1];if(on(b)){e.preventDefault();b.click()}}}
+  else if(cur==="pg"){const c=pgCardEl();if(/^[1-4]$/.test(e.key)&&!c.hidden){const b=[...c.querySelectorAll(".pcOpts button")][+e.key-1];if(on(b)){e.preventDefault();b.click()}}
+    else if(e.key==="Enter"&&!(e.target.closest&&e.target.closest("button"))){const b=c.hidden?null:c.querySelector(".pcGo");e.preventDefault();if(on(b))b.click();else if(c.hidden){const n=pgLeft()[0];if(n!==undefined)pgAskWord(n)}}}
+});
 window.addEventListener("scroll",lkClose,{passive:true});window.addEventListener("resize",lkClose);
 /* ---------- oral midterm (零基础汉语听说课期中口试): self-introduction, question cards, role-play cards ---------- */
 const OM_EAT=[["饺子","dumplings"],["面条儿","noodles"],["包子","baozi"],["米饭","rice"],["中国菜","Chinese food"],["宫保鸡丁","Kung Pao chicken"],["红烧牛肉","braised beef"],["蛋炒饭","egg fried rice"]];
@@ -7450,6 +7543,6 @@ if("serviceWorker" in navigator&&window.isSecureContext&&location.protocol!=="fi
     b.style.cssText="position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;padding:10px 16px;border-radius:999px;border:0;background:#16a46a;color:#fff;font:700 15px ui-rounded,-apple-system,sans-serif;box-shadow:0 4px 0 #0f7f51";
     b.onclick=()=>location.reload();document.body.appendChild(b)});
 }
-window.BD_VERSION="e665b6bc2a";
+window.BD_VERSION="f55282682c";
 </script>
 </body></html>
